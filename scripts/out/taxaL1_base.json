@@ -1,0 +1,454 @@
+{
+  "data": "2026-12-27T19:50:43.706Z",
+  "rede": "base",
+  "fork": {
+    "rede": "base",
+    "bloco": 72325731,
+    "dataBloco": "2026-12-19T04:45:21.000Z"
+  },
+  "token": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "oraculo": "GasPriceOracle.getL1Fee + getOperatorFee",
+  "nominal": {
+    "transacoes": [
+      {
+        "etapa": "σ1 aceitar",
+        "bytes": 115,
+        "gasUsed": "44812"
+      },
+      {
+        "etapa": "σ2 financiar",
+        "bytes": 116,
+        "gasUsed": "73267"
+      },
+      {
+        "etapa": "σ3 iniciarExecucao",
+        "bytes": 115,
+        "gasUsed": "27828"
+      },
+      {
+        "etapa": "σ4 confirmarEntrega",
+        "bytes": 278,
+        "gasUsed": "98156"
+      },
+      {
+        "etapa": "σ5 aprovarPagamento",
+        "bytes": 116,
+        "gasUsed": "69358"
+      }
+    ],
+    "medianaL1Wei": "4622396700",
+    "medianaL1Eth": "0.0000000046223967",
+    "medianaOperadorWei": "0",
+    "porDia": [
+      {
+        "data": "2026-09-10",
+        "bloco": 51147726,
+        "l1Wei": "4485018304",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-11",
+        "bloco": 51190926,
+        "l1Wei": "2785294086",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-12",
+        "bloco": 51234126,
+        "l1Wei": "2539968783",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-13",
+        "bloco": 51277326,
+        "l1Wei": "3086121961",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-14",
+        "bloco": 51320526,
+        "l1Wei": "4844795902",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-15",
+        "bloco": 51363726,
+        "l1Wei": "2906005531",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-16",
+        "bloco": 51406926,
+        "l1Wei": "5445191831",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-17",
+        "bloco": 51450126,
+        "l1Wei": "3069377033",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-18",
+        "bloco": 51493326,
+        "l1Wei": "3021024445",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-19",
+        "bloco": 51536526,
+        "l1Wei": "3737879146",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-20",
+        "bloco": 51579726,
+        "l1Wei": "3061946925",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-21",
+        "bloco": 51622926,
+        "l1Wei": "4978167541",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-22",
+        "bloco": 51666126,
+        "l1Wei": "3443924752",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-23",
+        "bloco": 51709326,
+        "l1Wei": "3135601543",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-24",
+        "bloco": 51752526,
+        "l1Wei": "9919675216",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-25",
+        "bloco": 51795726,
+        "l1Wei": "3350032834",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-26",
+        "bloco": 51838926,
+        "l1Wei": "3141729489",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-27",
+        "bloco": 51882126,
+        "l1Wei": "28448559152",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-28",
+        "bloco": 51925326,
+        "l1Wei": "47089237957",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-29",
+        "bloco": 51968526,
+        "l1Wei": "7710457797",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-30",
+        "bloco": 52011726,
+        "l1Wei": "4320718386",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-01",
+        "bloco": 52054926,
+        "l1Wei": "7152648938",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-02",
+        "bloco": 52098126,
+        "l1Wei": "4759775096",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-03",
+        "bloco": 52141326,
+        "l1Wei": "3837363678",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-04",
+        "bloco": 52184526,
+        "l1Wei": "6010576113",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-05",
+        "bloco": 52227726,
+        "l1Wei": "12688028943",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-06",
+        "bloco": 52270926,
+        "l1Wei": "16323679475",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-07",
+        "bloco": 52314126,
+        "l1Wei": "7344816602",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-08",
+        "bloco": 52357326,
+        "l1Wei": "8546010480",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-09",
+        "bloco": 52400526,
+        "l1Wei": "4836330430",
+        "operadorWei": "0"
+      }
+    ]
+  },
+  "conservador": {
+    "transacoes": [
+      {
+        "etapa": "implantação",
+        "bytes": 9804,
+        "gasUsed": "1784611"
+      },
+      {
+        "etapa": "approve",
+        "bytes": 180,
+        "gasUsed": "55437"
+      },
+      {
+        "etapa": "σ1 aceitar",
+        "bytes": 115,
+        "gasUsed": "44812"
+      },
+      {
+        "etapa": "σ2 financiar",
+        "bytes": 116,
+        "gasUsed": "73267"
+      },
+      {
+        "etapa": "σ3 iniciarExecucao",
+        "bytes": 115,
+        "gasUsed": "27828"
+      },
+      {
+        "etapa": "σ4 confirmarEntrega (CIDv1)",
+        "bytes": 310,
+        "gasUsed": "143458"
+      },
+      {
+        "etapa": "σ6 abrirDisputa (CIDv1)",
+        "bytes": 310,
+        "gasUsed": "143129"
+      },
+      {
+        "etapa": "σ7 acionarWatchdog (divisão igual)",
+        "bytes": 116,
+        "gasUsed": "100768"
+      }
+    ],
+    "medianaL1Wei": "46048696356",
+    "medianaL1Eth": "0.000000046048696356",
+    "medianaOperadorWei": "0",
+    "porDia": [
+      {
+        "data": "2026-09-10",
+        "bloco": 51147726,
+        "l1Wei": "44680121465",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-11",
+        "bloco": 51190926,
+        "l1Wei": "27747328922",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-12",
+        "bloco": 51234126,
+        "l1Wei": "25303378077",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-13",
+        "bloco": 51277326,
+        "l1Wei": "30744200966",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-14",
+        "bloco": 51320526,
+        "l1Wei": "48264255502",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-15",
+        "bloco": 51363726,
+        "l1Wei": "28949866282",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-16",
+        "bloco": 51406926,
+        "l1Wei": "54245449161",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-17",
+        "bloco": 51450126,
+        "l1Wei": "30577386626",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-18",
+        "bloco": 51493326,
+        "l1Wei": "30095694160",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-19",
+        "bloco": 51536526,
+        "l1Wei": "37237059687",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-20",
+        "bloco": 51579726,
+        "l1Wei": "30503367264",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-21",
+        "bloco": 51622926,
+        "l1Wei": "49592914746",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-22",
+        "bloco": 51666126,
+        "l1Wei": "34308661812",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-23",
+        "bloco": 51709326,
+        "l1Wei": "31237120641",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-24",
+        "bloco": 51752526,
+        "l1Wei": "98820620883",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-25",
+        "bloco": 51795726,
+        "l1Wei": "33373302818",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-26",
+        "bloco": 51838926,
+        "l1Wei": "31298167750",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-27",
+        "bloco": 51882126,
+        "l1Wei": "283406887512",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-28",
+        "bloco": 51925326,
+        "l1Wei": "469106863852",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-29",
+        "bloco": 51968526,
+        "l1Wei": "76812215150",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-09-30",
+        "bloco": 52011726,
+        "l1Wei": "43043352172",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-01",
+        "bloco": 52054926,
+        "l1Wei": "71255277376",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-02",
+        "bloco": 52098126,
+        "l1Wei": "47417271247",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-03",
+        "bloco": 52141326,
+        "l1Wei": "38228132772",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-04",
+        "bloco": 52184526,
+        "l1Wei": "59877853914",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-05",
+        "bloco": 52227726,
+        "l1Wei": "126399188528",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-06",
+        "bloco": 52270926,
+        "l1Wei": "162617838328",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-07",
+        "bloco": 52314126,
+        "l1Wei": "73169667470",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-08",
+        "bloco": 52357326,
+        "l1Wei": "85136059737",
+        "operadorWei": "0"
+      },
+      {
+        "data": "2026-10-09",
+        "bloco": 52400526,
+        "l1Wei": "48179921788",
+        "operadorWei": "0"
+      }
+    ]
+  }
+}

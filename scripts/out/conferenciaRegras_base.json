@@ -1,0 +1,9 @@
+{
+  "data": "2026-12-27T19:54:37.554Z",
+  "rede": "base",
+  "bloco": 72325731,
+  "estimativaHardhat": "1783747",
+  "estimativaRede": "1783747",
+  "diferenca": "0",
+  "detalhe": "eth_estimateGas da rede: 1799071"
+}

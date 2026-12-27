@@ -1,0 +1,9 @@
+{
+  "data": "2026-12-27T19:55:18.218Z",
+  "rede": "arbitrum",
+  "bloco": 534675055,
+  "estimativaHardhat": "1783747",
+  "estimativaRede": "1790063",
+  "diferenca": "6316",
+  "detalhe": "NodeInterface: estimativa total 1806072, parcela L1 6946, execução estimada 1799126"
+}

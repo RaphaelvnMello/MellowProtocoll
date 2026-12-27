@@ -9,6 +9,11 @@
 /// TOKEN aceita mock, usdc, brz, brl1, um endereço 0x... ou uma lista separada por
 /// vírgulas; "todos" equivale a mock,usdc,brz,brl1. Saída: scripts/out/comparacaoTokens.json
 ///
+/// Comparação entre redes (mesmos ciclos com o USDC nativo de cada rede):
+///   FORK=1 REDE=ethereum ETHEREUM_RPC_URL=... TOKEN=todos npx hardhat run scripts/medirGasReal.ts
+/// REDE aceita polygon, ethereum, arbitrum, optimism e base; fora da Polygon, "todos"
+/// equivale a mock,usdc. Saída: scripts/out/comparacaoRedes_<rede>.json
+///
 /// Regras de gás da Polygon PoS: a Polygon cobra o primeiro acesso a cada posição de
 /// armazenamento com os valores do hardfork Chicago (PIP-88), e o Hardhat usa os do
 /// Ethereum. Com REGRAS=chicago, cada medição é recalculada com as regras da Polygon
@@ -18,7 +23,7 @@ import { ethers } from "hardhat";
 import { time } from "@nomicfoundation/hardhat-network-helpers";
 import fs from "fs";
 import path from "path";
-import { CID_SPEC, TOKENS_POLYGON, emFork, implantarAcordo, motivo, prepararFork } from "./lib/fork";
+import { CID_SPEC, emFork, implantarAcordo, motivo, prepararFork, redeFork, tokensDaRede } from "./lib/fork";
 import { gasDoRecibo } from "./lib/chicago";
 
 async function deploy(cidSpec: string) {
@@ -448,14 +453,15 @@ async function medirCiclos(rotulo: string, enderecoToken: string | null) {
 }
 
 async function compararTokens(param: string) {
-  const lista = param === "todos" ? ["mock", ...Object.keys(TOKENS_POLYGON)] : param.split(",").map((t) => t.trim());
+  const tokens = tokensDaRede();
+  const lista = param === "todos" ? ["mock", ...Object.keys(tokens)] : param.split(",").map((t) => t.trim());
   const precisaFork = lista.some((t) => t !== "mock");
-  if (precisaFork && !emFork()) throw new Error("Tokens reais exigem FORK=1 e POLYGON_RPC_URL (ver hardhat.config.ts)");
+  if (precisaFork && !emFork()) throw new Error("Tokens reais exigem FORK=1 e a URL de RPC da rede (ver hardhat.config.ts)");
   const fork = emFork() ? await prepararFork() : null;
   const resultado: any = { data: new Date().toISOString(), fork, tokens: {} as Record<string, any> };
 
   for (const t of lista) {
-    const endereco = t === "mock" ? null : (TOKENS_POLYGON[t] ?? (ethers.isAddress(t) ? t : null));
+    const endereco = t === "mock" ? null : (tokens[t] ?? (ethers.isAddress(t) ? t : null));
     if (t !== "mock" && endereco === null) throw new Error(`token desconhecido: ${t}`);
     console.log(`\n=== ${t} ===`);
     try {
@@ -483,7 +489,11 @@ async function compararTokens(param: string) {
 
   const regras = (process.env.REGRAS ?? "").toLowerCase() === "chicago" ? "chicago" : "hardhat";
   resultado.regrasDeGas = regras;
-  const out = path.join(__dirname, "out", regras === "chicago" ? "comparacaoTokens_chicago.json" : "comparacaoTokens.json");
+  const rede = emFork() ? redeFork() : "polygon";
+  if (rede !== "polygon" && regras === "chicago") throw new Error("REGRAS=chicago só se aplica à Polygon PoS");
+  const nome = rede !== "polygon" ? `comparacaoRedes_${rede}.json`
+    : regras === "chicago" ? "comparacaoTokens_chicago.json" : "comparacaoTokens.json";
+  const out = path.join(__dirname, "out", nome);
   fs.writeFileSync(out, JSON.stringify(resultado, null, 2));
   console.log(`\nregistro em ${out}`);
 }

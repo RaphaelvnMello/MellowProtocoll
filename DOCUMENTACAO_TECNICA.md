@@ -17,7 +17,7 @@ Ele complementa outros três documentos:
 
 Quando houver divergência numérica, o relatório de experimentos prevalece.
 
-Estado descrito: revisão 6 do código (dezembro de 2026). Os contratos são os da revisão 5, com árbitro substituto, divisão igual em EM_DISPUTA e verificação do vetor P no construtor; a revisão 6 acrescenta a comparação de tokens no fork da Polygon, o teste de H3, o recálculo do gás com as regras da Polygon e as execuções na Amoy.
+Estado descrito: revisão 7 do código (dezembro de 2026). Os contratos são os da revisão 5, com árbitro substituto, divisão igual em EM_DISPUTA e verificação do vetor P no construtor. A revisão 6 acrescenta a comparação de tokens no fork da Polygon, o teste de H3, o recálculo do gás com as regras da Polygon e as execuções na Amoy. A revisão 7 acrescenta a comparação de custo entre cinco redes e a comparação de gás com a custódia arbitrável do Kleros.
 
 ---
 
@@ -33,7 +33,7 @@ Estado descrito: revisão 6 do código (dezembro de 2026). Os contratos são os 
 8. [Fluxogramas](#8-fluxogramas)
 9. [Descrição de cada arquivo e de cada contrato](#9-descrição-de-cada-arquivo-e-de-cada-contrato)
 10. [Como executar](#10-como-executar)
-11. [Resultados da revisão 5](#11-resultados-da-revisão-5)
+11. [Resultados da revisão 7](#11-resultados-da-revisão-7)
 12. [Limitações conhecidas](#12-limitações-conhecidas)
 13. [Glossário](#13-glossário)
 
@@ -87,6 +87,7 @@ mellowProtocoll/
 │   ├── experimental/
 │   │   ├── MellowProtocolClonable.sol      variante clonável (EIP-1167 com argumentos imutáveis)
 │   │   └── MellowProtocolCloneFactory.sol  fábrica que valida P e cria os clones
+│   ├── comparadores/kleros/                custódia arbitrável do Kleros (cópia, solc 0.4.24), só para comparação de gás
 │   └── mocks/                              contratos usados apenas nos testes
 │       ├── MockERC20.sol                   token estável simulado
 │       ├── FeeOnTransferERC20.sol          token que retém taxa na transferência
@@ -110,6 +111,11 @@ mellowProtocoll/
 │   ├── cicloAmoy.ts                        ciclos executados na rede de teste Polygon Amoy
 │   ├── inspecionarTokens.ts                controles administrativos dos tokens reais (fork)
 │   ├── testeH3Fork.ts                      premissa H3 com bloqueio e pausa reais (fork)
+│   ├── conferirRegrasGas.ts                confere se o Hardhat cobra o gás como a rede do fork
+│   ├── precoGasRedes.ts                    preço do gás e tempo de bloco das cinco redes, da própria cadeia
+│   ├── taxaL1.ts                           taxa de dados na Ethereum dos rollups, pelos oráculos
+│   ├── custoRedes.ts                       custo em reais por rede
+│   ├── compararKleros.ts                   gás da custódia do Kleros nos cenários equivalentes
 │   ├── lib/
 │   │   ├── fork.ts                         funções comuns aos scripts que rodam no fork
 │   │   └── chicago.ts                      recálculo do gás com as regras da Polygon (hardfork Chicago)
@@ -122,6 +128,14 @@ mellowProtocoll/
 │       ├── cicloAmoy_mock.json             execução na Amoy com o MockERC20, com os hashes
 │       ├── cicloAmoy_usdc.json             execução na Amoy com o USDC de teste, com os hashes
 │       ├── cicloLocal_mock.json            referência local do roteiro da Amoy
+│       ├── comparacaoRedes_<rede>.json     gás dos ciclos com o USDC na Ethereum, Arbitrum, OP e Base
+│       ├── conferenciaRegras_<rede>.json   gás da implantação no Hardhat e na rede, no bloco do fork
+│       ├── precoGasRedes.json              preço do gás diário e mediana de 30 dias das cinco redes
+│       ├── taxaL1_<rede>.json              taxa de L1 por transação e por dia (Arbitrum, OP e Base)
+│       ├── custoRedes.json                 custo em reais por rede
+│       ├── comparacaoKleros_chicago.json   gás da custódia do Kleros (regras da Polygon)
+│       ├── comparacaoKleros.json           o mesmo, com as regras do Hardhat
+│       ├── coingecko_{eth,pol}_2026-10-10.json  cotações arquivadas do ETH e do POL
 │       └── owlracle_2026-10-10.json        resposta arquivada da API de preço do gás
 ├── modelo/
 │   ├── mellow_uppaal.xml                   autômato temporizado e consultas para o UPPAAL
@@ -129,7 +143,8 @@ mellowProtocoll/
 │   ├── verifyta_saida.txt                  saída do verificador UPPAAL
 │   └── README.md                           instruções e resultados do modelo
 ├── gas.py                                  mediana de 30 dias do preço do gás e conversão para BRL
-├── hardhat.config.ts                       compilador, redes, gas reporter e TypeChain
+├── hardhat.config.ts                       compiladores, redes, gas reporter e TypeChain
+├── .solcover.js                            deixa os contratos de comparação fora da cobertura
 ├── tsconfig.json                           configuração do TypeScript
 ├── package.json                            dependências e atalhos de comando
 ├── MellowProtocol_Regras_e_Roteiro.md      especificação de implementação e roteiro de testes
@@ -844,7 +859,12 @@ Todas usam Mocha, Chai e os auxiliares de rede do Hardhat (`loadFixture`, `time.
 | `inspecionarTokens.ts` | No fork, lê a implementação de cada proxy (USDC, BRZ e BRL1) e registra as funções de lista de bloqueio, pausa, registro de acesso e recuperação de saldo encontradas no bytecode |
 | `testeH3Fork.ts` | No fork, personifica os endereços de bloqueio e de pausa do USDC e do BRZ e executa quatro cenários: prestador bloqueado em ENTREGUE, prestador bloqueado em EM_DISPUTA, contrato bloqueado e token pausado |
 | `lib/chicago.ts` | Recalcula o gás de uma transação do Hardhat com as regras do hardfork Chicago da Polygon (PIP-88): percorre o traço opcode a opcode, confere que reproduz o `gasUsed` do Hardhat e reprecifica o primeiro acesso a cada posição de armazenamento e os reembolsos. Conferido contra as transações da Amoy com o `MockERC20` |
-| `lib/fork.ts` | Endereços dos tokens, preparação do fork, carteiras determinísticas, gravação de saldo no armazenamento do token, implantação de um acordo com P padrão e decodificação do motivo de reversão |
+| `conferirRegrasGas.ts` | No fork de uma rede, obtém por busca binária com `eth_call` o menor limite de gás com que a implantação do `MellowProtocol` não reverte, no Hardhat e na própria rede, no bloco do fork, e grava a diferença em `scripts/out/conferenciaRegras_<rede>.json`. Na Arbitrum, registra também a decomposição do `NodeInterface` entre execução e parcela de L1 |
+| `precoGasRedes.ts` | Para cada rede com URL definida e cada um dos 30 dias de 10/09 a 09/10/2026, acha o último bloco até 23:59:59 UTC e calcula a mediana do preço efetivo (taxa base + gorjeta no percentil 50) dos 20 blocos que terminam nele; na Arbitrum, só a taxa base, lida dos blocos. Grava a mediana dos 30 dias, os valores diários e o tempo médio de bloco da janela em `scripts/out/precoGasRedes.json` |
+| `taxaL1.ts` | No fork da Arbitrum, da OP Mainnet ou da Base, executa o ciclo nominal e o caso conservador, serializa as transações com o `chainId` da rede principal e consulta, em cada bloco diário da janela, o `GasPriceOracle` (OP Stack) ou o `NodeInterface` (Arbitrum). Grava a mediana dos 30 dias em `scripts/out/taxaL1_<rede>.json` |
+| `custoRedes.ts` | Junta o gás de cada rede, o preço do gás, a taxa de L1 e as cotações arquivadas e calcula o custo em reais do ciclo nominal e do caso conservador, comparado com o teto de R$ 3,00. Grava `scripts/out/custoRedes.json` |
+| `compararKleros.ts` | No fork da Polygon, com o USDC, implanta a `MultipleArbitrableTokenTransaction` e o `CentralizedArbitrator` do Kleros e mede cinco cenários equivalentes aos do MellowProtocol (liberação normal, liberação por prazo, inexecução, disputa com decisão integral e com divisão). Registra os comportamentos sem equivalente e confere que a custódia não fica com saldo. Com `REGRAS=chicago`, grava `comparacaoKleros_chicago.json` |
+| `lib/fork.ts` | Endereços dos tokens e do USDC de cada rede, escolha da rede (`REDE`), preparação do fork, carteiras determinísticas, gravação de saldo no armazenamento do token, implantação de um acordo com P padrão e decodificação do motivo de reversão |
 | `out/owlracle_2026-10-10.json` | Resposta arquivada da API de histórico de preço do gás usada na conversão para reais |
 
 ### 9.8 `gas.py`
@@ -870,9 +890,10 @@ Cada cenário é comparado com o teto de R$ 3,00. A chave da API vem de `OWLRACL
 
 | Arquivo | Função |
 |---|---|
-| `hardhat.config.ts` | Solidity 0.8.20 com otimizador (200 *runs*) e `viaIR`; rede local, que com `FORK=1` vira um fork da Polygon PoS no bloco `FORK_BLOCK` (padrão 99 300 000); rede Amoy (lida de variáveis de ambiente); gas reporter; TypeChain para ethers v6 |
+| `hardhat.config.ts` | Solidity 0.8.20 com otimizador (200 *runs*) e `viaIR`, e 0.4.24 para os contratos de comparação do Kleros; rede local, que com `FORK=1` vira um fork da rede escolhida em `REDE` (Polygon PoS por padrão, no bloco 99 300 000; Ethereum, Arbitrum One, OP Mainnet ou Base no mesmo instante), com a URL em `<REDE>_RPC_URL` e o bloco em `FORK_BLOCK`; rede Amoy (lida de variáveis de ambiente); gas reporter; TypeChain para ethers v6 |
+| `.solcover.js` | Exclui `contracts/comparadores` da cobertura |
 | `tsconfig.json` | Compilação TypeScript de testes e scripts (modo estrito) |
-| `package.json` | Dependências (Hardhat, OpenZeppelin 5, TypeScript) e atalhos `compile`, `test`, `coverage`, `gas` e `slither` |
+| `package.json` | Dependências (Hardhat, OpenZeppelin 5, TypeScript e `openzeppelin-solidity` 1.12.0, importado pela custódia do Kleros) e atalhos `compile`, `test`, `coverage`, `gas` e `slither` (que filtra `contracts/comparadores`) |
 | `.gitignore` | Exclui dependências, saídas geradas e arquivos de segredos |
 | `MellowProtocol_Regras_e_Roteiro.md` | Especificação normativa e roteiro de testes, gás e auditoria |
 | `RELATORIO_EXPERIMENTOS.md` | Resultados medidos, critérios de sucesso, histórico de revisões e limitações |
@@ -906,11 +927,17 @@ FORK=1 npx hardhat run scripts/inspecionarTokens.ts          # controles dos tok
 npx hardhat run scripts/cicloAmoy.ts          # referência local do roteiro da Amoy
 set -a; source .env.amoy; set +a; npx hardhat run scripts/cicloAmoy.ts --network amoy
 set -a; source .env.amoy; set +a; AMOY_TOKEN=usdc npx hardhat run scripts/cicloAmoy.ts --network amoy
+FORK=1 REDE=base TOKEN=todos npx hardhat run scripts/medirGasReal.ts   # gás em outra rede (BASE_RPC_URL)
+FORK=1 REDE=base npx hardhat run scripts/conferirRegrasGas.ts          # regras de gás da rede
+npx hardhat run scripts/precoGasRedes.ts                               # preço do gás das cinco redes
+FORK=1 REDE=base npx hardhat run scripts/taxaL1.ts                     # taxa de L1 (arbitrum, optimism, base)
+npx hardhat run scripts/custoRedes.ts                                  # custo em reais por rede
+FORK=1 REGRAS=chicago npx hardhat run scripts/compararKleros.ts        # comparação com o Kleros
 ```
 
 ---
 
-## 11. Resultados da revisão 5
+## 11. Resultados da revisão 7
 
 Resumo; os valores completos e as fontes estão no relatório de experimentos.
 
@@ -931,6 +958,8 @@ Resumo; os valores completos e as fontes estão no relatório de experimentos.
 | Tokens reais (fork da Polygon PoS) | Por acordo, no caso conservador: USDC R$ 0,4147, BRZ R$ 0,4210 e BRL1 R$ 0,4237 (até 14,12% do teto) |
 | Amoy | 45 transações com o `MockERC20` (três repetições), iguais ao gás recalculado com as regras da Polygon; 45 com o USDC de teste (três repetições), iguais ao USDC da rede principal no fork com as mesmas regras |
 | Premissa H3 (fork) | Bloqueio de parte ou do contrato e pausa do USDC e do BRZ retêm o valor até a ação do emissor |
+| Outras redes (USDC, caso conservador) | Ethereum R$ 2,5152 (83,84% do teto, acima dele em 14 dos 30 dias); Arbitrum One R$ 0,5960; Base R$ 0,1785; OP Mainnet R$ 0,0008; Polygon PoS R$ 0,4133 com o preço calculado da cadeia |
+| Kleros (mesmo fork, USDC) | Sem disputa, gás equivalente (433 740 contra 444 458); com disputa, de 58% a 61% mais gás; custódia implantada uma vez (2 246 295); taxa de arbitragem de 36 xDAI por rodada; sem prazo para o árbitro decidir |
 
 ---
 

@@ -2,7 +2,7 @@
 
 > Consolidação dos 4 critérios de sucesso (Seção "Fase D" do roteiro). Este relatório acompanha o Capítulo 4 da dissertação; quando houver divergência, o capítulo e o código desta revisão prevalecem sobre versões anteriores deste arquivo.
 
-Execução original: 2026-08-23 (coleta de `P_gas`). Revisões 1 a 3: 2026-10-09. Revisão 4: 2026-10-20 (cotações de 10/10/2026, as da dissertação). Revisão 5: 2026-12-19 (árbitro substituto e divisão igual em EM_DISPUTA). Stack: Solidity 0.8.20 (`viaIR: true`, `optimizer runs: 200`), Hardhat 2.29.1, OpenZeppelin Contracts 5.6.1, Slither 0.11.6.
+Execução original: 2026-08-23 (coleta de `P_gas`). Revisões 1 a 3: 2026-10-09. Revisão 4: 2026-10-20 (cotações de 10/10/2026, as da dissertação). Revisão 5: 2026-12-19 (árbitro substituto e divisão igual em EM_DISPUTA). Revisões 6 e 7: 2026-12-27 (fork, regras de gás da Polygon, Amoy, comparação entre redes e com a custódia do Kleros). Stack: Solidity 0.8.20 (`viaIR: true`, `optimizer runs: 200`), Hardhat 2.29.1, OpenZeppelin Contracts 5.6.1, Slither 0.11.6.
 
 ---
 
@@ -63,7 +63,15 @@ Os contratos do protocolo não mudam nesta revisão; mudam os scripts de mediç�
 
 A rodada da Amoy com o USDC de teste (três repetições) foi feita em 27/12/2026 e coincide com o fork da rede principal (Seção 1.3).
 
-Estado atual: **210 testes passando**, cobertura de 100% em todos os eixos nos três contratos do protocolo, Slither sem alertas Alta/Média (12 achados Baixa/Informacional).
+### Revisão 7
+
+Os contratos do protocolo não mudam nesta revisão. Entram duas comparações e os scripts que as reproduzem.
+
+26. **Custo medido só na Polygon PoS.** O critério de R$ 3,00 dependia de uma única rede. O fork passa a aceitar a Ethereum, a Arbitrum One, a OP Mainnet e a Base (`REDE` no `hardhat.config.ts`), com o USDC nativo de cada uma. `scripts/conferirRegrasGas.ts` confirma que o Hardhat cobra a execução com as mesmas regras dessas redes. `scripts/precoGasRedes.ts` calcula o preço do gás de cada rede com o mesmo método e a mesma janela. `scripts/taxaL1.ts` consulta os oráculos dos rollups para a taxa de dados na Ethereum, e `scripts/custoRedes.ts` junta tudo em reais (Seção 3.5).
+27. **Comparação com escrows existentes fora do repositório.** A custódia arbitrável do Kleros (`MultipleArbitrableTokenTransaction`) passa a ser medida no mesmo fork, com o mesmo token e as mesmas regras de gás, por `scripts/compararKleros.ts`. Os contratos copiados ficam em `contracts/comparadores/kleros`, fora da cobertura e do Slither do protocolo (Seção 3.6).
+28. **Configuração.** A opção `L1` do `gasReporter` não existe na versão instalada do `hardhat-gas-reporter` (1.0.10), que a ignorava; foi retirada, e o `tsc` passa sem erros.
+
+Estado atual: **210 testes passando**, cobertura de 100% em todos os eixos nos três contratos do protocolo, Slither sem alertas Alta/Média (12 achados Baixa/Informacional no protocolo, mais 1 informacional sobre a versão do compilador dos contratos de comparação).
 
 ---
 
@@ -415,15 +423,145 @@ Reproduzir: `FORK=1 POLYGON_RPC_URL=<RPC com estado histórico> TOKEN=todos REGR
 
 A implantação varia em poucas dezenas de gás entre os tokens porque o endereço do token e `v` entram no calldata do construtor, e bytes nulos custam menos que os demais. Isolado, o pior ciclo custa R$ 0,1034 (USDC), R$ 0,1078 (BRZ) e R$ 0,1133 (BRL1). Os tokens reais leem mais posições de armazenamento a cada chamada (implementação do proxy, pausa, listas de bloqueio), e por isso o Chicago pesa mais neles: com as regras do Hardhat, o acréscimo do BRL1 no ciclo nominal era de 53 804 de gás. O token real mais caro acrescenta cerca de 5% ao custo por acordo, e o critério 3 continua satisfeito com folga em todos os casos.
 
+### 3.5 Comparação entre redes
+
+As Seções 3.1 a 3.4 medem o custo só na Polygon PoS. Para saber se o critério 3 depende dessa escolha, o mesmo ciclo foi medido em mais quatro redes compatíveis com a EVM, com o USDC nativo de cada uma: Ethereum, Arbitrum One, OP Mainnet e Base. Os forks são de blocos do mesmo instante, 19/12/2026 por volta de 04:45 UTC:
+
+| Rede | Bloco do fork | USDC nativo |
+|---|---:|---|
+| Polygon PoS | 99 300 000 | `0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359` |
+| Ethereum | 26 662 102 | `0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48` |
+| Arbitrum One | 534 675 055 | `0xaf88d065e77c8cC2239327C5EDb3A432268e5831` |
+| OP Mainnet | 161 028 372 | `0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85` |
+| Base | 72 325 731 | `0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913` |
+
+Os endereços foram conferidos na lista de contratos do USDC publicada pela Circle. Reproduzir:
+
+```bash
+FORK=1 REDE=<rede> <REDE>_RPC_URL=<RPC com estado histórico> TOKEN=todos npx hardhat run scripts/medirGasReal.ts
+FORK=1 REDE=<rede> <REDE>_RPC_URL=... npx hardhat run scripts/conferirRegrasGas.ts
+<REDE>_RPC_URL=... npx hardhat run scripts/precoGasRedes.ts        # as cinco redes; REDES=a,b para algumas
+FORK=1 REDE=<arbitrum|optimism|base> <REDE>_RPC_URL=... npx hardhat run scripts/taxaL1.ts
+npx hardhat run scripts/custoRedes.ts
+```
+
+Saídas em `scripts/out/`: `comparacaoRedes_<rede>.json`, `conferenciaRegras_<rede>.json`, `precoGasRedes.json`, `taxaL1_<rede>.json` e `custoRedes.json`. Os RPCs públicos usados foram `eth.drpc.org`, `arbitrum-one.public.blastapi.io`, `mainnet.optimism.io` (e `optimism.gateway.tenderly.co` no fork), `mainnet.base.org` (e `base-rpc.publicnode.com` no fork) e `polygon.drpc.org`.
+
+**Regras de gás.** Na Polygon, o Hardhat não cobra como a rede (Seção 3.0). Nas outras quatro, `conferirRegrasGas.ts` compara o gás mínimo da implantação do `MellowProtocol` no fork com o da própria rede, no mesmo bloco, por busca binária com `eth_call`:
+
+| Rede | Hardhat | Rede | Diferença |
+|---|---:|---:|---:|
+| Ethereum | 1 783 747 | 1 783 747 | 0 |
+| OP Mainnet | 1 783 747 | 1 783 747 | 0 |
+| Base | 1 783 747 | 1 783 747 | 0 |
+| Arbitrum One | 1 783 747 | 1 790 063 | +6 316 |
+
+O `eth_estimateGas` das redes devolve 1 799 071, com cerca de 15 mil de margem, e por isso não serve para a comparação. Na Arbitrum, o gás da rede inclui a parcela de dados na Ethereum. O `NodeInterface` estima essa parcela em 6 946, que é 6 316 com a margem de 10% que ele acrescenta. Conclui-se que a execução é cobrada como no Hardhat, mas por inferência, sem medição direta. Nas quatro redes, portanto, o gás medido no fork já é o da rede, sem recálculo. A Ethereum vai mudar a tabela de gás no hardfork Glamsterdam, previsto para 26/01/2027, depois do bloco medido.
+
+**Gás com o USDC nativo:**
+
+| Rede | Implantação | `approve` | Nominal | Pior ciclo (disputa com divisão igual, CIDv1) | Conservador (implantação + `approve` + pior ciclo) |
+|---|---:|---:|---:|---:|---:|
+| Polygon PoS (Chicago) | 1 793 863 | 66 357 | 378 101 | 618 102 | 2 478 322 |
+| Ethereum | 1 784 623 | 55 558 | 313 809 | 533 739 | 2 373 920 |
+| Arbitrum One, OP Mainnet e Base | 1 784 623 | 55 437 | 313 421 | 533 262 | 2 373 322 |
+
+O USDC da Ethereum é uma versão anterior do contrato do token, e cada chamada a ele custa poucas centenas de gás a mais. As três L2 usam o mesmo código do USDC e dão o mesmo gás.
+
+**Preço do gás, tempo de bloco e finalidade.** `precoGasRedes.ts` aplica o mesmo método às cinco redes e à mesma janela da Seção 3.2. Para cada um dos 30 dias de 10/09 a 09/10/2026, toma o último bloco até 23:59:59 UTC e lê, com `eth_feeHistory`, a taxa base e a gorjeta no percentil 50 dos 20 blocos que terminam nele. A mediana desses 20 valores é o preço do dia, e o preço adotado é a mediana dos 30 dias. Na Arbitrum não há gorjeta, e a taxa base é lida dos próprios blocos, porque os RPCs públicos não respondem ao `eth_feeHistory` em blocos antigos. O tempo médio de bloco é o intervalo da janela dividido pelo número de blocos.
+
+| Rede | Mediana (Gwei) | Faixa dos 30 dias (Gwei) | Tempo médio de bloco na janela | Finalidade, segundo a documentação da rede |
+|---|---:|---:|---:|---|
+| Polygon PoS | 327,76 | 292,51 – 649,89 | 1,50 s | Determinística em 2 a 5 s, por *milestones* (Heimdall v2) |
+| Ethereum | 0,0848 | 0,0494 – 1,8821 | 12,05 s | Duas épocas (64 blocos), cerca de 13 min |
+| Arbitrum One | 0,0200 | 0,0200 – 0,0201 | 0,264 s | Suave ao ser sequenciada; definitiva quando o lote publicado na Ethereum é finalizado (lotes a cada poucos minutos) |
+| OP Mainnet | 0,000000811 | 0,00000042 – 0,0001 | 2,00 s | Quando o lote publicado na Ethereum é finalizado, de 15 a 30 min |
+| Base | 0,0060 | 0,0060 – 0,0061 | 2,00 s | Lote na Ethereum em cerca de 2 min e finalizado em cerca de 20 min |
+
+Na Polygon, o preço calculado da cadeia (327,76 Gwei) fica a 0,3% do valor da Owlracle adotado na Seção 3.2 (328,79 Gwei). A Base passou a produzir blocos a cada 200 ms em 05/11/2026 (upgrade Denim), depois da janela. A finalidade é a da camada de liquidação; para retirar valores de uma L2 para a Ethereum há prazos próprios, de dias, que não afetam o protocolo, porque o USDC é emitido nativamente em cada rede. Fontes: [Polygon](https://docs.polygon.technology/pos/concepts/finality/finality/), [Ethereum](https://ethereum.org/en/developers/docs/consensus-mechanisms/pos/), [Arbitrum](https://docs.arbitrum.io/how-arbitrum-works/inside-arbitrum-nitro), [OP](https://docs.optimism.io/op-stack/transactions/transaction-finality), [Base](https://docs.base.org/base-chain/network-information/transaction-finality) e [Base, Denim](https://docs.base.org/upgrades/denim/overview).
+
+**Taxa de dados na L1.** Nos rollups, cada transação paga também pela publicação dos seus dados na Ethereum. O fork não cobra essa taxa. `taxaL1.ts` executa no fork o ciclo nominal (σ1 a σ5) e o caso conservador (implantação, `approve`, σ1 a σ4, σ6 e σ7 com divisão igual, com evidências CIDv1). Em seguida, serializa cada transação de novo com o `chainId` da rede principal e consulta o oráculo da própria rede em cada um dos 30 blocos diários:
+
+- OP Mainnet e Base: `GasPriceOracle` (`0x420…0F`), `getL1Fee` com a transação serializada e `getOperatorFee` com o gás usado;
+- Arbitrum One: `NodeInterface` (`0x…C8`), `gasEstimateL1Component`, multiplicado pela taxa base da L2. É a estimativa entregue às carteiras e inclui margem, e por isso superestima a taxa.
+
+| Rede | Nominal (ETH) | Conservador (ETH) |
+|---|---:|---:|
+| Arbitrum One | 0,0000000272 | 0,000000214 |
+| OP Mainnet | 0,00000000638 | 0,0000000643 |
+| Base | 0,00000000462 | 0,0000000460 |
+
+Valores na mediana dos 30 dias. A taxa de operador foi zero nas duas redes da OP Stack.
+
+**Custo em reais.** `custoRedes.ts` soma o gás de execução ao preço da rede e a taxa de L1 e converte o total para reais. A conversão usa o ETH a US$ 2.504,31 e o POL a US$ 0,1020, fechamentos de 10/10/2026 no CoinGecko (respostas em `scripts/out/coingecko_*_2026-10-10.json`), e a PTAX de R$ 4,9892.
+
+| Rede | Nominal | % do teto | Conservador | % do teto | Preço do gás que leva o conservador ao teto | Dias da janela acima desse preço |
+|---|---:|---:|---:|---:|---:|---:|
+| Polygon PoS | R$ 0,0631 | 2,10% | R$ 0,4133 | 13,78% | 2 379 Gwei (7,3 ×) | 0 |
+| Ethereum | R$ 0,3325 | 11,08% | **R$ 2,5152** | **83,84%** | 0,101 Gwei (1,2 ×) | **14** |
+| Arbitrum One | R$ 0,0787 | 2,62% | R$ 0,5960 | 19,87% | 0,101 Gwei (5,1 ×) | 0 |
+| OP Mainnet | R$ 0,0001 | 0,00% | R$ 0,0008 | 0,03% | 0,101 Gwei | 0 |
+| Base | R$ 0,0236 | 0,79% | R$ 0,1785 | 5,95% | 0,101 Gwei (16,9 ×) | 0 |
+
+Com os preços medianos, as cinco redes cumprem o critério 3, inclusive no caso conservador. A Ethereum é a exceção em robustez. O caso conservador fica a 16% do teto, e o preço que o leva ao teto, 0,101 Gwei, foi superado em 14 dos 30 dias da janela. No dia mais caro (1,88 Gwei), custaria cerca de R$ 56. O ciclo nominal na Ethereum passaria do teto acima de 0,765 Gwei, o que aconteceu em 3 dias. Nas L2, a taxa de L1 é menor que 1% do custo, exceto na OP Mainnet, onde o gás de execução é quase gratuito e a taxa de L1 é praticamente o custo todo. O custo depende do preço do gás de cada rede, e não da carga de dados.
+
+**Limites desta comparação.** O preço é a mediana de 20 blocos no fechamento de cada dia, uma amostra, e não a média de todos os blocos. Nas L2 o preço ficou no piso da rede quase toda a janela, e por isso a amostra pouco importa; na Ethereum e na Polygon, um pico durante o dia pode não aparecer. Na Arbitrum, a execução igual à do Hardhat é inferida da parcela de L1, e a taxa de L1 vem de uma estimativa com margem. As cotações são de um único dia. A Glamsterdam muda o gás da Ethereum a partir de 26/01/2027.
+
+### 3.6 Comparação com a custódia arbitrável do Kleros
+
+O Kleros mantém uma custódia de ERC-20 com árbitro, a `MultipleArbitrableTokenTransaction`, no repositório `kleros/kleros-interaction`. Os arquivos foram copiados sem alteração para [contracts/comparadores/kleros](contracts/comparadores/kleros) (commit `faf6faa`, licença MIT; origem em [ORIGEM.md](contracts/comparadores/kleros/ORIGEM.md)). Eles são compilados com o solc 0.4.24, a versão declarada pelo contrato, com o mesmo otimizador do MellowProtocol, e medidos por `scripts/compararKleros.ts` no ambiente da Seção 3.4: fork da Polygon PoS no bloco 99 300 000, USDC nativo, v = 1.000 USDC, carteiras novas por cenário e gás recalculado com as regras do Chicago.
+
+```bash
+FORK=1 POLYGON_RPC_URL=... REGRAS=chicago npx hardhat run scripts/compararKleros.ts   # scripts/out/comparacaoKleros_chicago.json
+FORK=1 POLYGON_RPC_URL=... npx hardhat run scripts/compararKleros.ts                  # regras do Hardhat: comparacaoKleros.json
+```
+
+A disputa é decidida pelo `CentralizedArbitrator` do mesmo repositório, no lugar da corte da Kleros. Os prazos da custódia seguem os dos acordos medidos: `timeoutPayment` de 25 dias (τ_exec + Δt_insp) e `feeTimeout` de 7 dias (Δt5). Antes das medições, uma transação de aquecimento cria a primeira transação da custódia, que grava pela primeira vez o tamanho da lista e custaria cerca de 18 mil de gás a mais. Ao final de cada cenário, o script confere que a custódia não ficou com saldo.
+
+**Equivalência dos cenários e gás** (regras da Polygon; reais com as cotações da Seção 3.2, 328,79 Gwei, US$ 0,1020 e R$ 4,9892):
+
+| Cenário | Transações no Kleros | Kleros | MellowProtocol (USDC, sem implantação) | MellowProtocol |
+|---|---|---:|---|---:|
+| Liberação normal | `approve`, `createTransaction`, `pay` | 433 740 (R$ 0,0726) | `approve` + nominal | 444 458 (R$ 0,0744) |
+| Liberação por prazo | `approve`, `createTransaction`, `executeTransaction` | 457 265 (R$ 0,0765) | `approve` + via Δt4 | 451 378 (R$ 0,0755) |
+| Inexecução | `approve`, `createTransaction`, `payArbitrationFeeBySender`, `timeOutBySender` | 571 846 (R$ 0,0957) | `approve` + inexecução com decisão do principal | 401 409 (R$ 0,0672) |
+| Disputa, decisão integral | `approve`, `createTransaction`, as duas taxas, `giveRuling` | 901 596 (R$ 0,1509) | `approve` + disputa com σ8 integral¹ | 558 308 (R$ 0,0934) |
+| Disputa, divisão | `approve`, `createTransaction`, as duas taxas, `giveRuling(0)` | 930 017 (R$ 0,1556) | `approve` + disputa com decisão parcial | 589 287 (R$ 0,0986) |
+| Implantação | custódia, uma vez para várias transações | 2 246 295 (R$ 0,3759) | um contrato por acordo | 1 793 863 (R$ 0,3002) |
+
+¹ Derivado da Seção 3.4: o ciclo de disputa com decisão parcial, trocando o σ8 parcial (129 031) pelo σ8 integral (98 052).
+
+Com as regras do Hardhat, os cinco cenários do Kleros custam 344 700, 364 865, 446 686, 715 116 e 737 657, e a custódia 2 238 735.
+
+**Leitura.** Sem disputa, os dois custam praticamente o mesmo: o MellowProtocol custa 2,5% mais na liberação normal e 1,3% menos na liberação por prazo. Com disputa, o Kleros custa de 58% a 61% mais gás, porque as duas partes depositam a taxa de arbitragem em transações separadas e o contrato guarda mais estado por transação. A diferença está na implantação. A custódia do Kleros é implantada uma vez e atende a muitas transações, enquanto o MellowProtocol implanta um contrato por acordo. Por acordo, contando a implantação, o MellowProtocol custa mais: R$ 0,3745 no ciclo nominal, contra R$ 0,0726 do Kleros com a custódia já implantada. O contrato por acordo é o preço do isolamento (cada acordo tem o próprio saldo, os próprios prazos e os próprios árbitros). O clone da Seção 3.3 reduz a criação para 174 208 de gás.
+
+**Taxa de arbitragem.** O gás não é o custo dominante numa disputa no Kleros. Na corte geral da Kleros na Gnosis (`KlerosLiquid`, `0x9C1dA9A04925bDfDedf0f6421bC7EEa8305F9002`), a taxa é de 12 xDAI por jurado, com o mínimo de 3, ou seja, 36 xDAI por rodada. A leitura foi feita no bloco 48 692 618 (10/10/2026, 23:59:55 UTC), e a taxa é igual à de 27/12/2026, conforme a KIP-80. Com o xDAI a US$ 1, são cerca de R$ 179,61, 60 vezes o teto, depositados por cada parte, com reembolso à vencedora. No MellowProtocol, a remuneração dos árbitros fica fora do contrato e não entra no gás.
+
+**Comportamentos sem equivalente no Kleros:**
+
+- **Árbitro omisso.** Depois que as duas partes pagam a taxa, a custódia não tem prazo para a decisão, e o valor fica retido até o árbitro decidir. No MellowProtocol, o substituto e a divisão igual encerram EM_DISPUTA em tempo limitado (L1 sem a premissa H1).
+- **Inexecução sem disputa.** Não há devolução ao pagador por prazo. O prazo de pagamento (`timeoutPayment`) libera o valor ao recebedor. Para recuperar o valor, o pagador precisa abrir uma disputa e depositar a taxa de arbitragem. No MellowProtocol, o Δt3 leva o acordo à disputa sem depósito.
+
+**Ameaças à validade:**
+
+- Compiladores diferentes (0.4.24 contra 0.8.20, com `viaIR`). Parte da diferença vem do compilador, e não do desenho, e pode favorecer qualquer um dos dois: o 0.8 verifica estouro aritmético, e o 0.4.24 não tem `viaIR`.
+- Árbitro centralizado em vez da corte da Kleros. O gás da decisão real inclui sorteio, votos e recursos dos jurados, pagos por outros atores. O `giveRuling` medido é o mínimo.
+- Implantação hipotética. A custódia do Kleros é usada na Ethereum e na Gnosis, e não na Polygon; a medição põe os dois no mesmo ambiente.
+- Equivalência aproximada. Os dois contratos não têm os mesmos estados. A inexecução no Kleros termina sem decisão, por omissão do recebedor, e no MellowProtocol passa pelo árbitro; a decisão integral do MellowProtocol é derivada, e não medida.
+- Valor e token únicos (1.000 USDC). O gás não depende de v, mas depende do token (Seção 3.4).
+
+
 ---
 
 ## 4. Auditoria estática (Slither 0.11.6)
 
 ```
-slither . --exclude-dependencies
+slither . --exclude-dependencies --filter-paths contracts/comparadores
 ```
 
 Resultado (revisão 5, 19/12/2026): **24 contratos analisados, 12 achados, nenhum de severidade Alta ou Média.**
+
+Na revisão 7 (27/12/2026), com os contratos de comparação do Kleros no projeto, são 31 contratos analisados. Os de `contracts/comparadores` ficam fora do filtro, porque são cópias de terceiros que não fazem parte do protocolo. Os 12 achados do protocolo são os mesmos, e aparece um 13º, informacional (`solc-version`: "solc-0.4.24 is an outdated solc version"), que é sobre o compilador dos contratos de comparação e o filtro de caminhos não remove.
 
 A primeira execução apontou 12 achados. Cinco foram corrigidos: `missing-zero-check` (3, nos mocks, com `DestinoInvalido`), `unindexed-event-address` (1, `DisputaResolvida` com endereços indexados) e `reentrancy-benign` (1, em `MaliciousERC20._update`). Restaram 7; a inclusão dos contratos experimentais acrescentou uma ocorrência de `timestamp`, totalizando 8. A revisão 5 acrescentou quatro ocorrências de `timestamp`: a verificação `t0 < τ_aceite` no construtor e na fábrica e as janelas dos árbitros em `executarDecisao`, no contrato principal e no clone.
 
@@ -443,12 +581,17 @@ A primeira execução apontou 12 achados. Cinco foram corrigidos: `missing-zero-
 |---|---|---|
 | 1 | S1, S2, L1 verificáveis por inspeção | ✅ L1 condicional às premissas H2 e H3 do Capítulo 3 |
 | 2 | Cobertura ≥ 95% das arestas de δ | ✅ 64/64 células e 100% de código, no contrato principal e no clone |
-| 3 | Custo do ciclo completo ≤ R$ 3,00 | ✅ Com as regras de gás da Polygon: R$ 0,0957 no pior ciclo medido (disputa com divisão igual, CIDv1) e R$ 0,4037 com implantação e `approve`; com tokens reais (Seção 3.4), até R$ 0,1133 e R$ 0,4237 (BRL1) |
-| 4 | Zero alertas Alta/Média no Slither | ✅ 12 achados Baixa/Informacional |
+| 3 | Custo do ciclo completo ≤ R$ 3,00 | ✅ Com as regras de gás da Polygon: R$ 0,0957 no pior ciclo medido (disputa com divisão igual, CIDv1) e R$ 0,4037 com implantação e `approve`; com tokens reais (Seção 3.4), até R$ 0,1133 e R$ 0,4237 (BRL1). Nas outras quatro redes, com o USDC (Seção 3.5), o caso conservador vai de R$ 0,0008 (OP Mainnet) a R$ 2,5152 (Ethereum, que passa do teto em 14 dos 30 dias da janela) |
+| 4 | Zero alertas Alta/Média no Slither | ✅ 12 achados Baixa/Informacional no protocolo |
 
 ---
 
 ## 6. Pendências classificadas
+
+### Resolvidas na revisão 7
+- Custo medido em mais quatro redes (Ethereum, Arbitrum One, OP Mainnet e Base), com regras de gás conferidas contra cada rede, preço do gás pelo mesmo método, taxa de L1 pelos oráculos dos rollups e conversão para reais.
+- Comparação de gás com a custódia arbitrável do Kleros no mesmo ambiente, com equivalência dos cenários e os comportamentos sem equivalente.
+- Taxa da corte geral da Kleros lida no contrato na data das cotações (10/10/2026).
 
 ### Resolvidas na revisão 6
 - Gás medido com o USDC, o BRZ e o BRL1 reais, num fork da Polygon PoS com bloco fixo.
@@ -485,4 +628,5 @@ As pendências de PTAX, fonte de `P_POL` e arquivamento da resposta da Owlracle 
 - **Adoção do clone como implementação de referência:** a variante está validada pela mesma suíte, mas encarece cada chamada e altera o mapeamento de P (de `immutable` para argumentos anexados ao clone) estabelecido na rastreabilidade do Capítulo 3. A migração é trabalho futuro.
 - **Independência dos árbitros:** o contrato verifica apenas que αa e αa2 são endereços distintos das partes e entre si. Uma parte pode indicar um endereço que controla; a conferência dos árbitros antes de σ1 e σ2 cabe às partes.
 - **Incentivo criado pela divisão igual:** a parte que espera uma decisão desfavorável pode preferir o desfecho padrão e tentar subornar os dois árbitros para que não decidam. A divisão igual garante a saída de EM_DISPUTA, mas não a justiça do desfecho; o custo desse ataque cresce com o número de árbitros que precisam ser cooptados.
-- **Comparação de custo com escrows existentes:** cabe aos Capítulos 2 e 5.
+- **Comparação de custo com escrows existentes:** o gás foi comparado com a custódia do Kleros (Seção 3.6). A comparação com os demais trabalhos e a discussão cabem aos Capítulos 2 e 5.
+- **Rede de implantação:** o critério 3 vale com folga na Polygon PoS e nas três L2 medidas. Na Ethereum, o caso conservador depende do preço do gás do dia (Seção 3.5).

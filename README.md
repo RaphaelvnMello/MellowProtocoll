@@ -14,6 +14,8 @@ contracts/
   experimental/              — MellowProtocolClonable + MellowProtocolCloneFactory
                                 (EIP-1167 via Clones.cloneWithImmutableArgs —
                                 ver RELATORIO_EXPERIMENTOS.md, Seção 3.3)
+  comparadores/kleros/       — custódia arbitrável do Kleros, copiada sem alterações
+                                (solc 0.4.24), usada só na comparação de gás
 test/
   fixtures.ts                — deploy padrão reutilizado pelas suítes
   nominal.test.ts             — caminho σ1→σ5 completo
@@ -37,6 +39,12 @@ scripts/
                                 (MockERC20 ou USDC de teste, três repetições)
   inspecionarTokens.ts        — controles administrativos de USDC, BRZ e BRL1 (fork)
   testeH3Fork.ts              — premissa H3 com bloqueio e pausa reais (fork)
+  conferirRegrasGas.ts        — confere se o Hardhat cobra o gás como a rede do fork
+  precoGasRedes.ts            — mediana de 30 dias do preço do gás e tempo de bloco
+                                das cinco redes, calculados da própria cadeia
+  taxaL1.ts                   — taxa de dados na Ethereum dos rollups (oráculos)
+  custoRedes.ts               — custo em R$ por rede, nominal e conservador
+  compararKleros.ts           — gás da custódia do Kleros nos cenários equivalentes
   lib/fork.ts                 — funções comuns aos scripts que rodam no fork
   lib/chicago.ts              — recálculo do gás com as regras da Polygon (hardfork Chicago)
 modelo/
@@ -69,6 +77,19 @@ set -a; source .env; set +a
 FORK=1 TOKEN=todos REGRAS=chicago npx hardhat run scripts/medirGasReal.ts   # comparação de tokens (scripts/out/comparacaoTokens_chicago.json)
 FORK=1 npx hardhat run scripts/testeH3Fork.ts                # H3 com USDC e BRZ (scripts/out/testeH3Fork.json)
 FORK=1 npx hardhat run scripts/inspecionarTokens.ts          # controles dos tokens (scripts/out/inspecaoTokens.json)
+```
+
+### Outras redes e comparação com o Kleros
+
+`REDE` escolhe a rede do fork: `polygon` (padrão), `ethereum`, `arbitrum`, `optimism` ou `base`, com a URL em `<REDE>_RPC_URL` (por exemplo, `ARBITRUM_RPC_URL`). Os blocos padrão são do mesmo instante (19/12/2026, 04:45 UTC). Fora da Polygon, o gás do Hardhat já é o da rede, e `REGRAS=chicago` não se aplica.
+
+```bash
+FORK=1 REDE=base TOKEN=todos npx hardhat run scripts/medirGasReal.ts   # scripts/out/comparacaoRedes_base.json
+FORK=1 REDE=base npx hardhat run scripts/conferirRegrasGas.ts          # scripts/out/conferenciaRegras_base.json
+npx hardhat run scripts/precoGasRedes.ts                               # REDES=a,b para escolher; precisa das URLs
+FORK=1 REDE=base npx hardhat run scripts/taxaL1.ts                     # arbitrum, optimism ou base
+npx hardhat run scripts/custoRedes.ts                                  # junta os resultados (scripts/out/custoRedes.json)
+FORK=1 REGRAS=chicago npx hardhat run scripts/compararKleros.ts        # Polygon; scripts/out/comparacaoKleros_chicago.json
 ```
 
 ### Rede de teste Amoy

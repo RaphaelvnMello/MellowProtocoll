@@ -1,4 +1,4 @@
-/// Funções comuns aos scripts que rodam no fork da Polygon PoS (FORK=1).
+/// Funções comuns aos scripts que rodam num fork (FORK=1; a rede vem de REDE, padrão polygon).
 import { ethers, network } from "hardhat";
 import { time } from "@nomicfoundation/hardhat-network-helpers";
 import type { Interface } from "ethers";
@@ -10,6 +10,27 @@ export const TOKENS_POLYGON: Record<string, string> = {
   brz: "0x4ed141110f6eeeaba9a1df36d8c26f684d2475dc", // BRZ (Transfero)
   brl1: "0x5C067C80C00eCd2345b05E83A3e758eF799C40B5", // BRL1
 };
+
+/// USDC nativo da Circle em cada rede da comparação entre redes. Endereços da página de
+/// endereços de contratos da Circle (developers.circle.com/stablecoins/usdc-contract-addresses).
+export const USDC_POR_REDE: Record<string, string> = {
+  polygon: "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+  ethereum: "0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48",
+  arbitrum: "0xaf88d065e77c8cC2239327C5EDb3A432268e5831",
+  optimism: "0x0b2C639c533813f4Aa9D7837CAf62653d097Ff85",
+  base: "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+};
+
+/// Rede do fork (REDE, padrão polygon).
+export function redeFork(): string {
+  return (process.env.REDE ?? "polygon").toLowerCase();
+}
+
+/// Tokens reais disponíveis no fork da rede atual: os três da Polygon, ou o USDC nas demais.
+export function tokensDaRede(): Record<string, string> {
+  const rede = redeFork();
+  return rede === "polygon" ? TOKENS_POLYGON : { usdc: USDC_POR_REDE[rede] };
+}
 
 export const ERC20_ABI = [
   "function name() view returns (string)",
@@ -30,15 +51,15 @@ export function emFork(): boolean {
 export async function prepararFork() {
   const bloco = await ethers.provider.getBlock("latest");
   await network.provider.send("hardhat_mine", ["0x1"]);
-  return { bloco: bloco!.number, dataBloco: new Date(bloco!.timestamp * 1000).toISOString() };
+  return { rede: redeFork(), bloco: bloco!.number, dataBloco: new Date(bloco!.timestamp * 1000).toISOString() };
 }
 
-/// Carteira determinística, sem histórico na rede e com saldo de POL para o gás.
+/// Carteira determinística, sem histórico na rede e com saldo da moeda nativa para o gás.
 /// Cada acordo medido usa carteiras próprias, para que todas as contas partam de saldo
 /// zero no token, como na medição de referência com um MockERC20 novo por acordo.
 export async function carteira(rotulo: string) {
   const w = new ethers.Wallet(ethers.id(`mellowprotocol:${rotulo}`), ethers.provider);
-  await network.provider.send("hardhat_setBalance", [w.address, "0x56BC75E2D63100000"]); // 100 POL
+  await network.provider.send("hardhat_setBalance", [w.address, "0x56BC75E2D63100000"]); // 100 unidades da moeda nativa
   return w;
 }
 
@@ -125,9 +146,14 @@ export async function implantarAcordo(rotulo: string, enderecoToken: string | nu
     agora + 3 * DIA, agora + 6 * DIA, agora + 20 * DIA, 5 * DIA,
     CID_SPEC, tokenEndereco, arbitragem.address, arbitragemSubstituta.address, 7 * DIA, 4 * DIA
   );
-  const deployGas = await gasDoRecibo((await mellow.deploymentTransaction()!.wait())!);
-  const approveGas = await gasDoRecibo(await (await (token.connect(contratante) as any).approve(await mellow.getAddress(), v)).wait());
-  return { mellow, token, contratante, prestador, arbitragem, arbitragemSubstituta, v, deployGas, approveGas };
+  const reciboDeploy = (await mellow.deploymentTransaction()!.wait())!;
+  const deployGas = await gasDoRecibo(reciboDeploy);
+  const reciboApprove = await (await (token.connect(contratante) as any).approve(await mellow.getAddress(), v)).wait();
+  const approveGas = await gasDoRecibo(reciboApprove);
+  return {
+    mellow, token, contratante, prestador, arbitragem, arbitragemSubstituta, v, deployGas, approveGas,
+    deployHash: reciboDeploy.hash as string, approveHash: reciboApprove.hash as string,
+  };
 }
 
 /// Motivo da reversão, para registro. Devolve o nome do erro customizado do protocolo

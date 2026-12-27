@@ -1,0 +1,140 @@
+{
+  "data": "2026-12-27T19:24:54.973Z",
+  "fork": {
+    "rede": "polygon",
+    "bloco": 99300000,
+    "dataBloco": "2026-12-19T04:45:22.000Z"
+  },
+  "regrasDeGas": "chicago",
+  "token": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+  "v": "1000000000",
+  "origem": "kleros/kleros-interaction@faf6faa53d39a106837f8ca22f12d2ae5227bd41, solc 0.4.24, otimizador 200",
+  "parametros": {
+    "timeoutPayment": 2160000,
+    "feeTimeout": 604800,
+    "precoArbitragemWei": "10000000000000000"
+  },
+  "implantacaoCustodia": "2246295",
+  "implantacaoArbitroCentralizado": "630986",
+  "cenarios": {
+    "liberacaoNormal": {
+      "passos": [
+        {
+          "etapa": "approve",
+          "gas": "66357"
+        },
+        {
+          "etapa": "createTransaction",
+          "gas": "256875"
+        },
+        {
+          "etapa": "pay",
+          "gas": "110508"
+        }
+      ],
+      "total": "433740",
+      "transacoes": 3,
+      "atores": 2
+    },
+    "liberacaoPorPrazo": {
+      "passos": [
+        {
+          "etapa": "approve",
+          "gas": "66357"
+        },
+        {
+          "etapa": "createTransaction",
+          "gas": "256875"
+        },
+        {
+          "etapa": "executeTransaction",
+          "gas": "134033"
+        }
+      ],
+      "total": "457265",
+      "transacoes": 3,
+      "atores": 2
+    },
+    "inexecucaoPorTaxa": {
+      "passos": [
+        {
+          "etapa": "approve",
+          "gas": "66357"
+        },
+        {
+          "etapa": "createTransaction",
+          "gas": "256875"
+        },
+        {
+          "etapa": "payArbitrationFeeBySender",
+          "gas": "115805"
+        },
+        {
+          "etapa": "timeOutBySender",
+          "gas": "132809"
+        }
+      ],
+      "total": "571846",
+      "transacoes": 4,
+      "atores": 2
+    },
+    "disputaDecisaoIntegral": {
+      "passos": [
+        {
+          "etapa": "approve",
+          "gas": "66357"
+        },
+        {
+          "etapa": "createTransaction",
+          "gas": "256863"
+        },
+        {
+          "etapa": "payArbitrationFeeBySender",
+          "gas": "115805"
+        },
+        {
+          "etapa": "payArbitrationFeeByReceiver",
+          "gas": "241227"
+        },
+        {
+          "etapa": "giveRuling (recebedor)",
+          "gas": "221344"
+        }
+      ],
+      "total": "901596",
+      "transacoes": 5,
+      "atores": 3
+    },
+    "disputaDivisao": {
+      "passos": [
+        {
+          "etapa": "approve",
+          "gas": "66357"
+        },
+        {
+          "etapa": "createTransaction",
+          "gas": "256875"
+        },
+        {
+          "etapa": "payArbitrationFeeBySender",
+          "gas": "115805"
+        },
+        {
+          "etapa": "payArbitrationFeeByReceiver",
+          "gas": "243187"
+        },
+        {
+          "etapa": "giveRuling (divisão)",
+          "gas": "247793"
+        }
+      ],
+      "total": "930017",
+      "transacoes": 5,
+      "atores": 3
+    }
+  },
+  "naoSuportados": {
+    "arbitroOmisso": "sem prazo para a decisão depois que as duas partes pagam a taxa; o valor fica retido até o árbitro decidir",
+    "inexecucaoSemDisputa": "não há devolução por prazo ao pagador; o prazo de pagamento libera o valor ao recebedor"
+  }
+}

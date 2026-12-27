@@ -1,0 +1,9 @@
+{
+  "data": "2026-12-27T19:55:09.029Z",
+  "rede": "optimism",
+  "bloco": 161028372,
+  "estimativaHardhat": "1783747",
+  "estimativaRede": "1783747",
+  "diferenca": "0",
+  "detalhe": "eth_estimateGas da rede: 1799071"
+}

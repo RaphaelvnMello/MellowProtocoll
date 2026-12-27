@@ -1,0 +1,947 @@
+{
+  "redes": {
+    "polygon": {
+      "medianaGwei": "327.75559946",
+      "tempoMedioBlocoSegundos": 1.5,
+      "primeiroBlocoDaJanela": 93528911,
+      "ultimoBloco": 95256772,
+      "dias": [
+        {
+          "data": "2026-09-10",
+          "bloco": 93586510,
+          "timestamp": 1789084798,
+          "precoGwei": "325.418076533"
+        },
+        {
+          "data": "2026-09-11",
+          "bloco": 93644110,
+          "timestamp": 1789171198,
+          "precoGwei": "328.073249633"
+        },
+        {
+          "data": "2026-09-12",
+          "bloco": 93701710,
+          "timestamp": 1789257598,
+          "precoGwei": "422.099945499"
+        },
+        {
+          "data": "2026-09-13",
+          "bloco": 93759310,
+          "timestamp": 1789343998,
+          "precoGwei": "330.942651515"
+        },
+        {
+          "data": "2026-09-14",
+          "bloco": 93816910,
+          "timestamp": 1789430398,
+          "precoGwei": "333.453123751"
+        },
+        {
+          "data": "2026-09-15",
+          "bloco": 93874510,
+          "timestamp": 1789516798,
+          "precoGwei": "314.677471042"
+        },
+        {
+          "data": "2026-09-16",
+          "bloco": 93932110,
+          "timestamp": 1789603198,
+          "precoGwei": "327.437949288"
+        },
+        {
+          "data": "2026-09-17",
+          "bloco": 93989710,
+          "timestamp": 1789689598,
+          "precoGwei": "311.339354554"
+        },
+        {
+          "data": "2026-09-18",
+          "bloco": 94047310,
+          "timestamp": 1789775998,
+          "precoGwei": "431.560620322"
+        },
+        {
+          "data": "2026-09-19",
+          "bloco": 94104890,
+          "timestamp": 1789862398,
+          "precoGwei": "421.814959719"
+        },
+        {
+          "data": "2026-09-20",
+          "bloco": 94162484,
+          "timestamp": 1789948799,
+          "precoGwei": "398.322222622"
+        },
+        {
+          "data": "2026-09-21",
+          "bloco": 94220072,
+          "timestamp": 1790035198,
+          "precoGwei": "292.508182992"
+        },
+        {
+          "data": "2026-09-22",
+          "bloco": 94277662,
+          "timestamp": 1790121599,
+          "precoGwei": "320.808234573"
+        },
+        {
+          "data": "2026-09-23",
+          "bloco": 94335248,
+          "timestamp": 1790207999,
+          "precoGwei": "444.426951968"
+        },
+        {
+          "data": "2026-09-24",
+          "bloco": 94392839,
+          "timestamp": 1790294399,
+          "precoGwei": "339.218329745"
+        },
+        {
+          "data": "2026-09-25",
+          "bloco": 94450439,
+          "timestamp": 1790380799,
+          "precoGwei": "439.74573922"
+        },
+        {
+          "data": "2026-09-26",
+          "bloco": 94508039,
+          "timestamp": 1790467199,
+          "precoGwei": "325.96204533"
+        },
+        {
+          "data": "2026-09-27",
+          "bloco": 94565639,
+          "timestamp": 1790553599,
+          "precoGwei": "312.347857849"
+        },
+        {
+          "data": "2026-09-28",
+          "bloco": 94623239,
+          "timestamp": 1790639999,
+          "precoGwei": "327.245774489"
+        },
+        {
+          "data": "2026-09-29",
+          "bloco": 94680839,
+          "timestamp": 1790726399,
+          "precoGwei": "320.040150028"
+        },
+        {
+          "data": "2026-09-30",
+          "bloco": 94738439,
+          "timestamp": 1790812799,
+          "precoGwei": "428.871519246"
+        },
+        {
+          "data": "2026-10-01",
+          "bloco": 94796039,
+          "timestamp": 1790899199,
+          "precoGwei": "313.302973135"
+        },
+        {
+          "data": "2026-10-02",
+          "bloco": 94853639,
+          "timestamp": 1790985599,
+          "precoGwei": "295.790079621"
+        },
+        {
+          "data": "2026-10-03",
+          "bloco": 94911232,
+          "timestamp": 1791071999,
+          "precoGwei": "554.300880255"
+        },
+        {
+          "data": "2026-10-04",
+          "bloco": 94968832,
+          "timestamp": 1791158399,
+          "precoGwei": "438.213665406"
+        },
+        {
+          "data": "2026-10-05",
+          "bloco": 95026432,
+          "timestamp": 1791244799,
+          "precoGwei": "319.138732175"
+        },
+        {
+          "data": "2026-10-06",
+          "bloco": 95084014,
+          "timestamp": 1791331198,
+          "precoGwei": "316.9071837"
+        },
+        {
+          "data": "2026-10-07",
+          "bloco": 95141600,
+          "timestamp": 1791417599,
+          "precoGwei": "494.346348511"
+        },
+        {
+          "data": "2026-10-08",
+          "bloco": 95199193,
+          "timestamp": 1791503999,
+          "precoGwei": "323.479468181"
+        },
+        {
+          "data": "2026-10-09",
+          "bloco": 95256772,
+          "timestamp": 1791590399,
+          "precoGwei": "649.889633581"
+        }
+      ]
+    },
+    "ethereum": {
+      "medianaGwei": "0.084798938",
+      "tempoMedioBlocoSegundos": 12.054,
+      "primeiroBlocoDaJanela": 25943261,
+      "ultimoBloco": 26158300,
+      "dias": [
+        {
+          "data": "2026-09-10",
+          "bloco": 25950430,
+          "timestamp": 1789084799,
+          "precoGwei": "0.204467868"
+        },
+        {
+          "data": "2026-09-11",
+          "bloco": 25957605,
+          "timestamp": 1789171199,
+          "precoGwei": "0.052453284"
+        },
+        {
+          "data": "2026-09-12",
+          "bloco": 25964780,
+          "timestamp": 1789257599,
+          "precoGwei": "0.049352402"
+        },
+        {
+          "data": "2026-09-13",
+          "bloco": 25971961,
+          "timestamp": 1789343999,
+          "precoGwei": "0.055886338"
+        },
+        {
+          "data": "2026-09-14",
+          "bloco": 25979136,
+          "timestamp": 1789430399,
+          "precoGwei": "0.134892382"
+        },
+        {
+          "data": "2026-09-15",
+          "bloco": 25986306,
+          "timestamp": 1789516799,
+          "precoGwei": "0.05635774"
+        },
+        {
+          "data": "2026-09-16",
+          "bloco": 25993481,
+          "timestamp": 1789603199,
+          "precoGwei": "0.085740727"
+        },
+        {
+          "data": "2026-09-17",
+          "bloco": 26000650,
+          "timestamp": 1789689599,
+          "precoGwei": "0.058080683"
+        },
+        {
+          "data": "2026-09-18",
+          "bloco": 26007835,
+          "timestamp": 1789775999,
+          "precoGwei": "0.057068037"
+        },
+        {
+          "data": "2026-09-19",
+          "bloco": 26014997,
+          "timestamp": 1789862399,
+          "precoGwei": "0.068362803"
+        },
+        {
+          "data": "2026-09-20",
+          "bloco": 26022169,
+          "timestamp": 1789948799,
+          "precoGwei": "0.057213234"
+        },
+        {
+          "data": "2026-09-21",
+          "bloco": 26029315,
+          "timestamp": 1790035199,
+          "precoGwei": "0.11408583"
+        },
+        {
+          "data": "2026-09-22",
+          "bloco": 26036463,
+          "timestamp": 1790121599,
+          "precoGwei": "0.063748828"
+        },
+        {
+          "data": "2026-09-23",
+          "bloco": 26043610,
+          "timestamp": 1790207999,
+          "precoGwei": "0.057240816"
+        },
+        {
+          "data": "2026-09-24",
+          "bloco": 26050748,
+          "timestamp": 1790294399,
+          "precoGwei": "0.417460996"
+        },
+        {
+          "data": "2026-09-25",
+          "bloco": 26057904,
+          "timestamp": 1790380799,
+          "precoGwei": "0.063378013"
+        },
+        {
+          "data": "2026-09-26",
+          "bloco": 26065069,
+          "timestamp": 1790467199,
+          "precoGwei": "0.061895293"
+        },
+        {
+          "data": "2026-09-27",
+          "bloco": 26072221,
+          "timestamp": 1790553599,
+          "precoGwei": "1.514623026"
+        },
+        {
+          "data": "2026-09-28",
+          "bloco": 26079396,
+          "timestamp": 1790639999,
+          "precoGwei": "1.882063311"
+        },
+        {
+          "data": "2026-09-29",
+          "bloco": 26086569,
+          "timestamp": 1790726399,
+          "precoGwei": "0.158508268"
+        },
+        {
+          "data": "2026-09-30",
+          "bloco": 26093737,
+          "timestamp": 1790812799,
+          "precoGwei": "0.118559777"
+        },
+        {
+          "data": "2026-10-01",
+          "bloco": 26100913,
+          "timestamp": 1790899199,
+          "precoGwei": "0.121253376"
+        },
+        {
+          "data": "2026-10-02",
+          "bloco": 26108081,
+          "timestamp": 1790985599,
+          "precoGwei": "0.080740546"
+        },
+        {
+          "data": "2026-10-03",
+          "bloco": 26115260,
+          "timestamp": 1791071999,
+          "precoGwei": "0.081472379"
+        },
+        {
+          "data": "2026-10-04",
+          "bloco": 26122439,
+          "timestamp": 1791158399,
+          "precoGwei": "0.158074501"
+        },
+        {
+          "data": "2026-10-05",
+          "bloco": 26129614,
+          "timestamp": 1791244799,
+          "precoGwei": "0.405407236"
+        },
+        {
+          "data": "2026-10-06",
+          "bloco": 26136782,
+          "timestamp": 1791331199,
+          "precoGwei": "0.792276772"
+        },
+        {
+          "data": "2026-10-07",
+          "bloco": 26143955,
+          "timestamp": 1791417599,
+          "precoGwei": "0.169146798"
+        },
+        {
+          "data": "2026-10-08",
+          "bloco": 26151122,
+          "timestamp": 1791503999,
+          "precoGwei": "0.220855839"
+        },
+        {
+          "data": "2026-10-09",
+          "bloco": 26158300,
+          "timestamp": 1791590399,
+          "precoGwei": "0.083857149"
+        }
+      ]
+    },
+    "arbitrum": {
+      "medianaGwei": "0.02001",
+      "tempoMedioBlocoSegundos": 0.264,
+      "primeiroBlocoDaJanela": 503530736,
+      "ultimoBloco": 513353406,
+      "dias": [
+        {
+          "data": "2026-09-10",
+          "bloco": 503872307,
+          "timestamp": 1789084799,
+          "precoGwei": "0.020008"
+        },
+        {
+          "data": "2026-09-11",
+          "bloco": 504215344,
+          "timestamp": 1789171199,
+          "precoGwei": "0.020014"
+        },
+        {
+          "data": "2026-09-12",
+          "bloco": 504558229,
+          "timestamp": 1789257599,
+          "precoGwei": "0.02001"
+        },
+        {
+          "data": "2026-09-13",
+          "bloco": 504898684,
+          "timestamp": 1789343999,
+          "precoGwei": "0.020002"
+        },
+        {
+          "data": "2026-09-14",
+          "bloco": 505240413,
+          "timestamp": 1789430399,
+          "precoGwei": "0.020005"
+        },
+        {
+          "data": "2026-09-15",
+          "bloco": 505582342,
+          "timestamp": 1789516799,
+          "precoGwei": "0.02002"
+        },
+        {
+          "data": "2026-09-16",
+          "bloco": 505920503,
+          "timestamp": 1789603199,
+          "precoGwei": "0.020011"
+        },
+        {
+          "data": "2026-09-17",
+          "bloco": 506258907,
+          "timestamp": 1789689599,
+          "precoGwei": "0.020089"
+        },
+        {
+          "data": "2026-09-18",
+          "bloco": 506599748,
+          "timestamp": 1789775999,
+          "precoGwei": "0.020004"
+        },
+        {
+          "data": "2026-09-19",
+          "bloco": 506935555,
+          "timestamp": 1789862399,
+          "precoGwei": "0.020002"
+        },
+        {
+          "data": "2026-09-20",
+          "bloco": 507267445,
+          "timestamp": 1789948799,
+          "precoGwei": "0.02001"
+        },
+        {
+          "data": "2026-09-21",
+          "bloco": 507606001,
+          "timestamp": 1790035199,
+          "precoGwei": "0.02001"
+        },
+        {
+          "data": "2026-09-22",
+          "bloco": 507945267,
+          "timestamp": 1790121599,
+          "precoGwei": "0.020081"
+        },
+        {
+          "data": "2026-09-23",
+          "bloco": 508277789,
+          "timestamp": 1790207999,
+          "precoGwei": "0.020002"
+        },
+        {
+          "data": "2026-09-24",
+          "bloco": 508601141,
+          "timestamp": 1790294399,
+          "precoGwei": "0.020005"
+        },
+        {
+          "data": "2026-09-25",
+          "bloco": 508920819,
+          "timestamp": 1790380799,
+          "precoGwei": "0.020008"
+        },
+        {
+          "data": "2026-09-26",
+          "bloco": 509232194,
+          "timestamp": 1790467199,
+          "precoGwei": "0.020017"
+        },
+        {
+          "data": "2026-09-27",
+          "bloco": 509539968,
+          "timestamp": 1790553599,
+          "precoGwei": "0.020014"
+        },
+        {
+          "data": "2026-09-28",
+          "bloco": 509864039,
+          "timestamp": 1790639999,
+          "precoGwei": "0.020007"
+        },
+        {
+          "data": "2026-09-29",
+          "bloco": 510183973,
+          "timestamp": 1790726399,
+          "precoGwei": "0.020029"
+        },
+        {
+          "data": "2026-09-30",
+          "bloco": 510496863,
+          "timestamp": 1790812799,
+          "precoGwei": "0.020008"
+        },
+        {
+          "data": "2026-10-01",
+          "bloco": 510818489,
+          "timestamp": 1790899199,
+          "precoGwei": "0.020021"
+        },
+        {
+          "data": "2026-10-02",
+          "bloco": 511139919,
+          "timestamp": 1790985599,
+          "precoGwei": "0.020005"
+        },
+        {
+          "data": "2026-10-03",
+          "bloco": 511450220,
+          "timestamp": 1791071999,
+          "precoGwei": "0.020008"
+        },
+        {
+          "data": "2026-10-04",
+          "bloco": 511759882,
+          "timestamp": 1791158399,
+          "precoGwei": "0.020016"
+        },
+        {
+          "data": "2026-10-05",
+          "bloco": 512079728,
+          "timestamp": 1791244799,
+          "precoGwei": "0.020018"
+        },
+        {
+          "data": "2026-10-06",
+          "bloco": 512397825,
+          "timestamp": 1791331199,
+          "precoGwei": "0.020011"
+        },
+        {
+          "data": "2026-10-07",
+          "bloco": 512717450,
+          "timestamp": 1791417599,
+          "precoGwei": "0.02001"
+        },
+        {
+          "data": "2026-10-08",
+          "bloco": 513034252,
+          "timestamp": 1791503999,
+          "precoGwei": "0.020024"
+        },
+        {
+          "data": "2026-10-09",
+          "bloco": 513353406,
+          "timestamp": 1791590399,
+          "precoGwei": "0.020043"
+        }
+      ]
+    },
+    "optimism": {
+      "medianaGwei": "0.000000811",
+      "tempoMedioBlocoSegundos": 2,
+      "primeiroBlocoDaJanela": 156699812,
+      "ultimoBloco": 157995811,
+      "dias": [
+        {
+          "data": "2026-09-10",
+          "bloco": 156743011,
+          "timestamp": 1789084799,
+          "precoGwei": "0.000040081"
+        },
+        {
+          "data": "2026-09-11",
+          "bloco": 156786211,
+          "timestamp": 1789171199,
+          "precoGwei": "0.000000422"
+        },
+        {
+          "data": "2026-09-12",
+          "bloco": 156829411,
+          "timestamp": 1789257599,
+          "precoGwei": "0.0001"
+        },
+        {
+          "data": "2026-09-13",
+          "bloco": 156872611,
+          "timestamp": 1789343999,
+          "precoGwei": "0.000000453"
+        },
+        {
+          "data": "2026-09-14",
+          "bloco": 156915811,
+          "timestamp": 1789430399,
+          "precoGwei": "0.000000475"
+        },
+        {
+          "data": "2026-09-15",
+          "bloco": 156959011,
+          "timestamp": 1789516799,
+          "precoGwei": "0.000000518"
+        },
+        {
+          "data": "2026-09-16",
+          "bloco": 157002211,
+          "timestamp": 1789603199,
+          "precoGwei": "0.000000702"
+        },
+        {
+          "data": "2026-09-17",
+          "bloco": 157045411,
+          "timestamp": 1789689599,
+          "precoGwei": "0.000000472"
+        },
+        {
+          "data": "2026-09-18",
+          "bloco": 157088611,
+          "timestamp": 1789775999,
+          "precoGwei": "0.000000514"
+        },
+        {
+          "data": "2026-09-19",
+          "bloco": 157131811,
+          "timestamp": 1789862399,
+          "precoGwei": "0.000000451"
+        },
+        {
+          "data": "2026-09-20",
+          "bloco": 157175011,
+          "timestamp": 1789948799,
+          "precoGwei": "0.000000597"
+        },
+        {
+          "data": "2026-09-21",
+          "bloco": 157218211,
+          "timestamp": 1790035199,
+          "precoGwei": "0.000000586"
+        },
+        {
+          "data": "2026-09-22",
+          "bloco": 157261411,
+          "timestamp": 1790121599,
+          "precoGwei": "0.000000609"
+        },
+        {
+          "data": "2026-09-23",
+          "bloco": 157304611,
+          "timestamp": 1790207999,
+          "precoGwei": "0.000000646"
+        },
+        {
+          "data": "2026-09-24",
+          "bloco": 157347811,
+          "timestamp": 1790294399,
+          "precoGwei": "0.000001429"
+        },
+        {
+          "data": "2026-09-25",
+          "bloco": 157391011,
+          "timestamp": 1790380799,
+          "precoGwei": "0.000001966"
+        },
+        {
+          "data": "2026-09-26",
+          "bloco": 157434211,
+          "timestamp": 1790467199,
+          "precoGwei": "0.000001582"
+        },
+        {
+          "data": "2026-09-27",
+          "bloco": 157477411,
+          "timestamp": 1790553599,
+          "precoGwei": "0.000000466"
+        },
+        {
+          "data": "2026-09-28",
+          "bloco": 157520611,
+          "timestamp": 1790639999,
+          "precoGwei": "0.000001382"
+        },
+        {
+          "data": "2026-09-29",
+          "bloco": 157563811,
+          "timestamp": 1790726399,
+          "precoGwei": "0.000000863"
+        },
+        {
+          "data": "2026-09-30",
+          "bloco": 157607011,
+          "timestamp": 1790812799,
+          "precoGwei": "0.00000095"
+        },
+        {
+          "data": "2026-10-01",
+          "bloco": 157650211,
+          "timestamp": 1790899199,
+          "precoGwei": "0.000001222"
+        },
+        {
+          "data": "2026-10-02",
+          "bloco": 157693411,
+          "timestamp": 1790985599,
+          "precoGwei": "0.000002381"
+        },
+        {
+          "data": "2026-10-03",
+          "bloco": 157736611,
+          "timestamp": 1791071999,
+          "precoGwei": "0.000002708"
+        },
+        {
+          "data": "2026-10-04",
+          "bloco": 157779811,
+          "timestamp": 1791158399,
+          "precoGwei": "0.000001241"
+        },
+        {
+          "data": "2026-10-05",
+          "bloco": 157823011,
+          "timestamp": 1791244799,
+          "precoGwei": "0.000001611"
+        },
+        {
+          "data": "2026-10-06",
+          "bloco": 157866211,
+          "timestamp": 1791331199,
+          "precoGwei": "0.000000893"
+        },
+        {
+          "data": "2026-10-07",
+          "bloco": 157909411,
+          "timestamp": 1791417599,
+          "precoGwei": "0.000007695"
+        },
+        {
+          "data": "2026-10-08",
+          "bloco": 157952611,
+          "timestamp": 1791503999,
+          "precoGwei": "0.000000759"
+        },
+        {
+          "data": "2026-10-09",
+          "bloco": 157995811,
+          "timestamp": 1791590399,
+          "precoGwei": "0.000000719"
+        }
+      ]
+    },
+    "base": {
+      "medianaGwei": "0.006",
+      "tempoMedioBlocoSegundos": 2,
+      "primeiroBlocoDaJanela": 51104527,
+      "ultimoBloco": 52400526,
+      "dias": [
+        {
+          "data": "2026-09-10",
+          "bloco": 51147726,
+          "timestamp": 1789084799,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-11",
+          "bloco": 51190926,
+          "timestamp": 1789171199,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-12",
+          "bloco": 51234126,
+          "timestamp": 1789257599,
+          "precoGwei": "0.0061"
+        },
+        {
+          "data": "2026-09-13",
+          "bloco": 51277326,
+          "timestamp": 1789343999,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-14",
+          "bloco": 51320526,
+          "timestamp": 1789430399,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-15",
+          "bloco": 51363726,
+          "timestamp": 1789516799,
+          "precoGwei": "0.00601"
+        },
+        {
+          "data": "2026-09-16",
+          "bloco": 51406926,
+          "timestamp": 1789603199,
+          "precoGwei": "0.0061"
+        },
+        {
+          "data": "2026-09-17",
+          "bloco": 51450126,
+          "timestamp": 1789689599,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-18",
+          "bloco": 51493326,
+          "timestamp": 1789775999,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-19",
+          "bloco": 51536526,
+          "timestamp": 1789862399,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-20",
+          "bloco": 51579726,
+          "timestamp": 1789948799,
+          "precoGwei": "0.00603"
+        },
+        {
+          "data": "2026-09-21",
+          "bloco": 51622926,
+          "timestamp": 1790035199,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-22",
+          "bloco": 51666126,
+          "timestamp": 1790121599,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-23",
+          "bloco": 51709326,
+          "timestamp": 1790207999,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-24",
+          "bloco": 51752526,
+          "timestamp": 1790294399,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-25",
+          "bloco": 51795726,
+          "timestamp": 1790380799,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-26",
+          "bloco": 51838926,
+          "timestamp": 1790467199,
+          "precoGwei": "0.00601"
+        },
+        {
+          "data": "2026-09-27",
+          "bloco": 51882126,
+          "timestamp": 1790553599,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-28",
+          "bloco": 51925326,
+          "timestamp": 1790639999,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-09-29",
+          "bloco": 51968526,
+          "timestamp": 1790726399,
+          "precoGwei": "0.0061"
+        },
+        {
+          "data": "2026-09-30",
+          "bloco": 52011726,
+          "timestamp": 1790812799,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-01",
+          "bloco": 52054926,
+          "timestamp": 1790899199,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-02",
+          "bloco": 52098126,
+          "timestamp": 1790985599,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-03",
+          "bloco": 52141326,
+          "timestamp": 1791071999,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-04",
+          "bloco": 52184526,
+          "timestamp": 1791158399,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-05",
+          "bloco": 52227726,
+          "timestamp": 1791244799,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-06",
+          "bloco": 52270926,
+          "timestamp": 1791331199,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-07",
+          "bloco": 52314126,
+          "timestamp": 1791417599,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-08",
+          "bloco": 52357326,
+          "timestamp": 1791503999,
+          "precoGwei": "0.006"
+        },
+        {
+          "data": "2026-10-09",
+          "bloco": 52400526,
+          "timestamp": 1791590399,
+          "precoGwei": "0.006005"
+        }
+      ]
+    }
+  },
+  "janela": "fechamentos diários (23:59:59 UTC) de 2026-09-10 a 2026-10-09",
+  "metodo": "mediana diária de 20 blocos (taxa base + gorjeta mediana; só taxa base na Arbitrum), mediana dos 30 dias",
+  "data": "2026-12-27T19:47:50.635Z"
+}

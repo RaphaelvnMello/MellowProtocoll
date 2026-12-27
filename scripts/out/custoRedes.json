@@ -1,0 +1,126 @@
+{
+  "data": "2026-12-27T19:54:03.499Z",
+  "cotacoes": {
+    "eth": 2504.3139870176874,
+    "pol": 0.10199316581833634,
+    "ptax": 4.9892
+  },
+  "teto": 3,
+  "redes": {
+    "polygon": {
+      "precoGwei": 327.75559946,
+      "tempoMedioBlocoSegundos": 1.5,
+      "moedaNativaUsd": 0.10199316581833634,
+      "casos": {
+        "nominal": {
+          "gas": 378101,
+          "execucaoNativo": 0.12392471991142547,
+          "l1MaisOperadorNativo": 0,
+          "custoBRL": 0.06306086620990982,
+          "percentualDoTeto": 2.1020288736636608,
+          "cumpreTeto": true
+        },
+        "conservador": {
+          "gas": 2478322,
+          "execucaoNativo": 0.8122839127649061,
+          "l1MaisOperadorNativo": 0,
+          "custoBRL": 0.4133422870266837,
+          "percentualDoTeto": 13.77807623422279,
+          "cumpreTeto": true
+        }
+      }
+    },
+    "ethereum": {
+      "precoGwei": 0.084798938,
+      "tempoMedioBlocoSegundos": 12.054,
+      "moedaNativaUsd": 2504.3139870176874,
+      "casos": {
+        "nominal": {
+          "gas": 313809,
+          "execucaoNativo": 0.000026610669934842,
+          "l1MaisOperadorNativo": 0,
+          "custoBRL": 0.33248763670112463,
+          "percentualDoTeto": 11.08292122337082,
+          "cumpreTeto": true
+        },
+        "conservador": {
+          "gas": 2373920,
+          "execucaoNativo": 0.00020130589489696001,
+          "l1MaisOperadorNativo": 0,
+          "custoBRL": 2.5152212030806442,
+          "percentualDoTeto": 83.84070676935481,
+          "cumpreTeto": true
+        }
+      }
+    },
+    "arbitrum": {
+      "precoGwei": 0.02001,
+      "tempoMedioBlocoSegundos": 0.264,
+      "moedaNativaUsd": 2504.3139870176874,
+      "casos": {
+        "nominal": {
+          "gas": 313421,
+          "execucaoNativo": 0.000006271554210000001,
+          "l1MaisOperadorNativo": 2.7174536e-8,
+          "custoBRL": 0.07869961335460131,
+          "percentualDoTeto": 2.623320445153377,
+          "cumpreTeto": true
+        },
+        "conservador": {
+          "gas": 2373322,
+          "execucaoNativo": 0.00004749017322,
+          "l1MaisOperadorNativo": 2.14303954e-7,
+          "custoBRL": 0.5960447036652247,
+          "percentualDoTeto": 19.86815678884082,
+          "cumpreTeto": true
+        }
+      }
+    },
+    "optimism": {
+      "precoGwei": 8.11e-7,
+      "tempoMedioBlocoSegundos": 2,
+      "moedaNativaUsd": 2504.3139870176874,
+      "casos": {
+        "nominal": {
+          "gas": 313421,
+          "execucaoNativo": 2.5418443100000003e-10,
+          "l1MaisOperadorNativo": 6.384274443e-9,
+          "custoBRL": 0.00008294437936956712,
+          "percentualDoTeto": 0.002764812645652237,
+          "cumpreTeto": true
+        },
+        "conservador": {
+          "gas": 2373322,
+          "execucaoNativo": 1.9247641420000004e-9,
+          "l1MaisOperadorNativo": 6.4294473988e-8,
+          "custoBRL": 0.0008273778166390767,
+          "percentualDoTeto": 0.02757926055463589,
+          "cumpreTeto": true
+        }
+      }
+    },
+    "base": {
+      "precoGwei": 0.006,
+      "tempoMedioBlocoSegundos": 2,
+      "moedaNativaUsd": 2504.3139870176874,
+      "casos": {
+        "nominal": {
+          "gas": 313421,
+          "execucaoNativo": 0.0000018805260000000001,
+          "l1MaisOperadorNativo": 4.6223967e-9,
+          "custoBRL": 0.023554030649526325,
+          "percentualDoTeto": 0.7851343549842108,
+          "cumpreTeto": true
+        },
+        "conservador": {
+          "gas": 2373322,
+          "execucaoNativo": 0.000014239932000000002,
+          "l1MaisOperadorNativo": 4.6048696356e-8,
+          "custoBRL": 0.17849651930296268,
+          "percentualDoTeto": 5.949883976765423,
+          "cumpreTeto": true
+        }
+      }
+    }
+  }
+}
