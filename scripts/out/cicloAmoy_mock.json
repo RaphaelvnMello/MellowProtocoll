@@ -1,344 +1,509 @@
 {
   "rede": "amoy",
   "chainId": 80002,
-  "data": "2026-12-19T19:54:26.484Z",
-  "token": "0x4c7ADfd1aB526ED4198CE9c3CeC1499fD694cf7a",
+  "data": "2026-12-27T14:27:20.167Z",
+  "token": "0x87Ad30D51b0b24Fa21511e545Beeb7D2e118180C",
   "v": "1000000",
-  "repeticoes": 2,
+  "repeticoes": 3,
   "contratante": "0x05DA290b824F7C6Ec15d5C0674e05B6751D7f861",
   "prestador": "0x4f6fb66Dd5b67E4fea6A10D553F9360F75c3755E",
   "arbitro": "0xF6cE489086cc9Dc53E1173131c98f0060d36D7Ed",
-  "substituto": "0xaa2dD058Ec93eB6295e1f69D527aF57E08553382",
+  "substituto": "0xa43914DCF14f02Ff2f89De59F9328946c8169D1C",
   "regs": [
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "deploy",
-      "hash": "0xb918a68bb93d6a3884a0420f1cbad67a44c77ce7d81571e22b4edc05a5beec19",
-      "bloco": 55887121,
+      "hash": "0x8b6a4ef1622ea920cbd18857e39818db0b24c94ad1f8b0be58a3baad61715307",
+      "bloco": 56558642,
       "gasUsed": "1793839",
       "gasIntrinseco": "185492",
       "gasExecucao": "1608347",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "approve",
-      "hash": "0x2c6f64cb9319174fc280623027c9c62c74ce7bb629a7d45a35ee2f3515ff9053",
-      "bloco": 55887124,
+      "hash": "0x44d44def0f93ad64de09b8c721d278f7630d10e6733e1972d4e12d6709ca578d",
+      "bloco": 56558645,
       "gasUsed": "46785",
       "gasIntrinseco": "21596",
       "gasExecucao": "25189",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "σ1 aceitar",
-      "hash": "0x0f17267ae5215641654f929a2ed8b87d0cad43628417fe26ea2cee9432cfee32",
-      "bloco": 55887126,
+      "hash": "0x74ea2f009141717cef5da4f328936591bea08db269b1dfdf22f561e7077a2e5f",
+      "bloco": 56558648,
       "gasUsed": "48172",
       "gasIntrinseco": "21064",
       "gasExecucao": "27108",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "σ2 financiar",
-      "hash": "0x40cbea14b313d060458d853ebbfcff8c5409f183d394cd76dc85a7c3864c02c4",
-      "bloco": 55887128,
+      "hash": "0x7779b9f6afa75fd880ff6237777f6551a59649e4a1aff39017638dd44feb149b",
+      "bloco": 56558651,
       "gasUsed": "76469",
       "gasIntrinseco": "21064",
       "gasExecucao": "55405",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "σ3 iniciarExecucao",
-      "hash": "0xd4468a12b560a61c7312e310d603f4e0e977d58819bdcfa181cb40db8c6752fc",
-      "bloco": 55887131,
+      "hash": "0xe28d4f2bacb8b9cfec7ea426c88b72a0785b01247bc096edac4aeeec06be31be",
+      "bloco": 56558654,
       "gasUsed": "30348",
       "gasIntrinseco": "21064",
       "gasExecucao": "9284",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "σ4 confirmarEntrega",
-      "hash": "0x7642eda13cad17adecf4c6f263dd3ebf46f98ef3ca8db89d999e81051d944f68",
-      "bloco": 55887133,
+      "hash": "0xc9dcc4e381b030cdb53f7ad3f10e6072e53acdf223e19432916203bcf41e5cb6",
+      "bloco": 56558657,
       "gasUsed": "155218",
       "gasIntrinseco": "22588",
       "gasExecucao": "132630",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "nominal",
       "etapa": "σ5 aprovarPagamento",
-      "hash": "0xaef45bf2b0540fcfb20eea4767706884828df00d716b99558c00bd99bbf1550b",
-      "bloco": 55887136,
+      "hash": "0xd3b876dc6fba4359fde179a08c4082564b81be782d5b437ca455874c5301d7a2",
+      "bloco": 56558660,
       "gasUsed": "71050",
       "gasIntrinseco": "21064",
       "gasExecucao": "49986",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "deploy",
-      "hash": "0x7302686dc8db9399a1887061a841ef5a500dc4a74b3faaad65dbaed55bda2aec",
-      "bloco": 55887144,
+      "hash": "0xa4b8d2fb32154abcc81da62495e24de17e1a4a6294dab0c64b81c850b3dfe5f6",
+      "bloco": 56558667,
       "gasUsed": "1793839",
       "gasIntrinseco": "185492",
       "gasExecucao": "1608347",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "approve",
-      "hash": "0xd16524b4ac9c91c705506922ed41b17f2e8e9c507a8a6c1a50c74a69be7bd73f",
-      "bloco": 55887146,
+      "hash": "0x15ae5b75c1fa68f50a1b3085af5322c7595d187a80fce397a516601da7133729",
+      "bloco": 56558670,
       "gasUsed": "46785",
       "gasIntrinseco": "21596",
       "gasExecucao": "25189",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "σ1 aceitar",
-      "hash": "0xd84957f9c2d326adffec4dfc4279c5ba7b0bba9c88273a5e9810f98ac4aafeba",
-      "bloco": 55887148,
+      "hash": "0x73fb1a4e6dc5f0012b5ebb95ab29dc46c85cd6817586c74a8bcc20386bb329e9",
+      "bloco": 56558672,
       "gasUsed": "48172",
       "gasIntrinseco": "21064",
       "gasExecucao": "27108",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "σ2 financiar",
-      "hash": "0x2bb0ed598b516bae4e373464e8fc2da3907d9b90b32e456cb4b81519757cb574",
-      "bloco": 55887150,
+      "hash": "0x1f85cc02b478b78b4d42809fef0c870dc9c4f93b77223a6751151a474ef59080",
+      "bloco": 56558674,
       "gasUsed": "76469",
       "gasIntrinseco": "21064",
       "gasExecucao": "55405",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "σ3 iniciarExecucao",
-      "hash": "0xabfe4a79471693a4bdeea0871798a1b975299611f02d7788f3e75d6801a215bf",
-      "bloco": 55887153,
+      "hash": "0x92a430f1c0034b8d281927343736b3664fbf1023d5fe706bad5f8f7a31b7a1a8",
+      "bloco": 56558676,
       "gasUsed": "30348",
       "gasIntrinseco": "21064",
       "gasExecucao": "9284",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "σ4 confirmarEntrega",
-      "hash": "0x131a6fbe2098ace752bb4cce012a37ace51ef68b1a9046966d25e01d364114fe",
-      "bloco": 55887156,
+      "hash": "0x38815774347c0f961668b5ba56dac597f9bf78e810aee973ea4091ec15c72dbe",
+      "bloco": 56558678,
       "gasUsed": "155218",
       "gasIntrinseco": "22588",
       "gasExecucao": "132630",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "σ6 abrirDisputa",
-      "hash": "0x91994e1f95c099431e92604db7155a96da6de34ba659def26abc595582260d3c",
-      "bloco": 55887158,
+      "hash": "0x4d69d63e131eb7043a914e8dde3c3d0bfb007dd10e6b89efd04ba9ce1fc3cc40",
+      "bloco": 56558680,
       "gasUsed": "154889",
       "gasIntrinseco": "22588",
       "gasExecucao": "132301",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 1,
       "ciclo": "disputa",
       "etapa": "σ8 executarDecisao",
-      "hash": "0x469e99cbb91faba7b065bb500c41e6863373f6d99367523b0648e9756d6f3840",
-      "bloco": 55887160,
+      "hash": "0x7b33f07abe6b10bb91865581a93241b6bf88e3f22fb809dfe709bb6309d4b34b",
+      "bloco": 56558682,
       "gasUsed": "105623",
       "gasIntrinseco": "21228",
       "gasExecucao": "84395",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "deploy",
-      "hash": "0xe013d670fe4540e55ec69699b1420460be9f3d57f035d2f4fcfe0f7f6aea141f",
-      "bloco": 55887167,
+      "hash": "0x6ff2a61eab1ecceca143ea59c09f8a4bd4b4cef2fbf11f47479e41e5c1a05d8c",
+      "bloco": 56558690,
       "gasUsed": "1793839",
       "gasIntrinseco": "185492",
       "gasExecucao": "1608347",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "approve",
-      "hash": "0xf9feb4a3567050b0239c721aefbda025fbfc7163e2e0ce33e70663f44496db0e",
-      "bloco": 55887170,
-      "gasUsed": "46773",
-      "gasIntrinseco": "21584",
+      "hash": "0xde26368ef6b78dca1409a0da2f6b790e36124867cd212c02ef949eddd397c3dd",
+      "bloco": 56558692,
+      "gasUsed": "46785",
+      "gasIntrinseco": "21596",
       "gasExecucao": "25189",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "σ1 aceitar",
-      "hash": "0xfeb060049c7a2e85dd4fc744da8ccdcbe55f2bd806ff7f54da1ce3a2def9b0c3",
-      "bloco": 55887173,
+      "hash": "0x770dc482020ec14932497bd4058761091e0736bbbc8444d52bad3e7b0b4429a4",
+      "bloco": 56558694,
       "gasUsed": "48172",
       "gasIntrinseco": "21064",
       "gasExecucao": "27108",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "σ2 financiar",
-      "hash": "0x56d8e992d8f07caeee9d7beb1250d695a051f9ba13f2fe9ad4d343cd5f832019",
-      "bloco": 55887177,
+      "hash": "0x5723f12b94488dfa906d9ce2950ee9dcb9848b746433de7e18e3ec37820bacba",
+      "bloco": 56558696,
       "gasUsed": "76469",
       "gasIntrinseco": "21064",
       "gasExecucao": "55405",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "σ3 iniciarExecucao",
-      "hash": "0xca178c24a28501a920f13b75e918db94345f4a9084cdf3f81d8186950475931c",
-      "bloco": 55887180,
+      "hash": "0x0c0e31ce5587ef3261b30527e45d89e733b61b323d48dc40610e6be4bf3ff453",
+      "bloco": 56558698,
       "gasUsed": "30348",
       "gasIntrinseco": "21064",
       "gasExecucao": "9284",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "σ4 confirmarEntrega",
-      "hash": "0x747737d7fa37ac9e344aece213bcbd1667ed5f427fecda611a31cf836f7de33b",
-      "bloco": 55887182,
+      "hash": "0xdde3fe4af517b286226f0fdd1d9583cbb1a4cca8240a99c2014a18e1cf8238d9",
+      "bloco": 56558700,
       "gasUsed": "155218",
       "gasIntrinseco": "22588",
       "gasExecucao": "132630",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "nominal",
       "etapa": "σ5 aprovarPagamento",
-      "hash": "0x324208bf93fb612110b1e79b229980dca1721b3a789e869c6469ea2701ae19d1",
-      "bloco": 55887185,
+      "hash": "0x6895e113d764a7c1a6c56e91ee56ed02503ea24eba995ad1219e1a0b9f899325",
+      "bloco": 56558702,
       "gasUsed": "71050",
       "gasIntrinseco": "21064",
       "gasExecucao": "49986",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "deploy",
-      "hash": "0xb7535420c1f7f815c6d355e5f8088a4659648a17b93cb12daeaebbb1b0725e0f",
-      "bloco": 55887193,
+      "hash": "0x508060059663a893bfd23fe6815c5ef1f289ff4cd5a98ca7dbf59cbaa6c4821c",
+      "bloco": 56558710,
       "gasUsed": "1793839",
       "gasIntrinseco": "185492",
       "gasExecucao": "1608347",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "approve",
-      "hash": "0xa1f89f4bf78bab05e2f027005c90169cc8c7a1ff437a08a944cee0a2d0871e63",
-      "bloco": 55887196,
+      "hash": "0x15b3d8fad3339a60b1ab0828c5e8e3f4f49b74df6d426e0f203623ddb12f4dc2",
+      "bloco": 56558713,
       "gasUsed": "46785",
       "gasIntrinseco": "21596",
       "gasExecucao": "25189",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "σ1 aceitar",
-      "hash": "0xc60d900adc324bf54f14c94018b5145ebe19096f0bd4a21e46ddb8e9fb5f240d",
-      "bloco": 55887198,
+      "hash": "0x8c48a3d43bdfb2179f1eaad9688cbd4ae2e3a5bdc8ef965ef7e00d50e82d73a5",
+      "bloco": 56558716,
       "gasUsed": "48172",
       "gasIntrinseco": "21064",
       "gasExecucao": "27108",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "σ2 financiar",
-      "hash": "0xf9a3960e17a143e6289a5e5eb544d66a439dbb5213354cf8a8eac115396963d6",
-      "bloco": 55887200,
+      "hash": "0xfa6583b8299b12fc8e5e5f4907fcb909c909825aaf9b9872ed7a320dcdddcec2",
+      "bloco": 56558718,
       "gasUsed": "76469",
       "gasIntrinseco": "21064",
       "gasExecucao": "55405",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "σ3 iniciarExecucao",
-      "hash": "0x46d04b737e577b99f7b6cc7922b9e5ebf2d8d9c85e7639020217fbaed81170dc",
-      "bloco": 55887203,
+      "hash": "0xf4200793db3d30eb8c7df67872da46f4444153ebd7b76c9b160c3d0b15899ca3",
+      "bloco": 56558721,
       "gasUsed": "30348",
       "gasIntrinseco": "21064",
       "gasExecucao": "9284",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "σ4 confirmarEntrega",
-      "hash": "0xe4809a38571d2910f918119f2b825853fcf5c6268738c3c610feab3608447f81",
-      "bloco": 55887205,
+      "hash": "0x7e5dea8c5fa8da71f1fbf96591ef1601201423efb9a75a8014f91033a6abcfbd",
+      "bloco": 56558724,
       "gasUsed": "155218",
       "gasIntrinseco": "22588",
       "gasExecucao": "132630",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "σ6 abrirDisputa",
-      "hash": "0x048571c8c6fc333b52b50b813450bd86b45a931350cba193d12b89cd632eff0d",
-      "bloco": 55887207,
+      "hash": "0x3619f3716e7ce75d1e321e752a34d7d4f49d4cb35bada87548d722d0f462e39d",
+      "bloco": 56558728,
       "gasUsed": "154889",
       "gasIntrinseco": "22588",
       "gasExecucao": "132301",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
     },
     {
       "repeticao": 2,
       "ciclo": "disputa",
       "etapa": "σ8 executarDecisao",
-      "hash": "0x5b512efd6f04926e5c5084b8219da80b6b270f86f42fb5b60f255c536174be7c",
-      "bloco": 55887209,
+      "hash": "0xadc62e1565c3669e9fce557bad0b6dea79dd1df4c4d77bee4e032c908d1f4b7e",
+      "bloco": 56558730,
       "gasUsed": "105623",
       "gasIntrinseco": "21228",
       "gasExecucao": "84395",
-      "effectiveGasPrice": "57500000000"
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "deploy",
+      "hash": "0x1c753e65e81227340ea4d1e8781c8c2cb4e05e919d3363c54792a142e6198d7f",
+      "bloco": 56558738,
+      "gasUsed": "1793839",
+      "gasIntrinseco": "185492",
+      "gasExecucao": "1608347",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "approve",
+      "hash": "0x0581a54befb315b4529716f86ce11a1f83e45619304dd4fefc93b3a0502e263e",
+      "bloco": 56558741,
+      "gasUsed": "46785",
+      "gasIntrinseco": "21596",
+      "gasExecucao": "25189",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "σ1 aceitar",
+      "hash": "0x00f864227007667142e7b7251fffd3afe40584880e256e3157b81952bf7532ac",
+      "bloco": 56558744,
+      "gasUsed": "48172",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "27108",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "σ2 financiar",
+      "hash": "0x1d4292888504f310a62c11a73034ecf013295110df2b5fee0ea8a1d9e54772d7",
+      "bloco": 56558747,
+      "gasUsed": "76469",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "55405",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "σ3 iniciarExecucao",
+      "hash": "0xa172dda0c2c05c42dc47c3167e1b1687c05a96beb33ecd11a0b0940e8009e0cc",
+      "bloco": 56558750,
+      "gasUsed": "30348",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "9284",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "σ4 confirmarEntrega",
+      "hash": "0xf9efd585146dad2492641c2e4cb183c69ff728b4ee4e9b89a9e63426f988f3b9",
+      "bloco": 56558753,
+      "gasUsed": "155218",
+      "gasIntrinseco": "22588",
+      "gasExecucao": "132630",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "nominal",
+      "etapa": "σ5 aprovarPagamento",
+      "hash": "0x6b9f9173bcb60567f8e5bbe1d2e989517dd0077290f7d362de7cc411bab20b5a",
+      "bloco": 56558756,
+      "gasUsed": "71050",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "49986",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "deploy",
+      "hash": "0x141b7e221662a5194deb4318c7ab3e17ffbd271d1c256296dbad91349c1fc8cf",
+      "bloco": 56558762,
+      "gasUsed": "1793839",
+      "gasIntrinseco": "185492",
+      "gasExecucao": "1608347",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "approve",
+      "hash": "0xc368011da487a229e220354722f7a959754f47ff0058947e47c175da26eddb88",
+      "bloco": 56558765,
+      "gasUsed": "46785",
+      "gasIntrinseco": "21596",
+      "gasExecucao": "25189",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "σ1 aceitar",
+      "hash": "0x261186a7f8d9879d2ffcbb22480405e64b21a10237e31eb378857a8a5ae8762a",
+      "bloco": 56558767,
+      "gasUsed": "48172",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "27108",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "σ2 financiar",
+      "hash": "0x122e47c012391abc90ff06597d6d95ae5596a292087c8df6ea733829d11fc015",
+      "bloco": 56558769,
+      "gasUsed": "76469",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "55405",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "σ3 iniciarExecucao",
+      "hash": "0x39100ee44c1751fe6386f10aebb4e608d7efd37755f6ca02126473b04f9fc223",
+      "bloco": 56558772,
+      "gasUsed": "30348",
+      "gasIntrinseco": "21064",
+      "gasExecucao": "9284",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "σ4 confirmarEntrega",
+      "hash": "0xc6dd4807470a4bf5198a236ca10c2a5d7004a7627a113412454187edf27f1afc",
+      "bloco": 56558775,
+      "gasUsed": "155218",
+      "gasIntrinseco": "22588",
+      "gasExecucao": "132630",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "σ6 abrirDisputa",
+      "hash": "0x7d8096ebf5f83c4f3697273f5d0306898618b4f078e1d781a3b444050e30a77e",
+      "bloco": 56558777,
+      "gasUsed": "154889",
+      "gasIntrinseco": "22588",
+      "gasExecucao": "132301",
+      "effectiveGasPrice": "63800000001"
+    },
+    {
+      "repeticao": 3,
+      "ciclo": "disputa",
+      "etapa": "σ8 executarDecisao",
+      "hash": "0x97abd4c914b052756571f3b80d561fca1062bcd619db306f15ebeda19643bc83",
+      "bloco": 56558780,
+      "gasUsed": "105623",
+      "gasIntrinseco": "21228",
+      "gasExecucao": "84395",
+      "effectiveGasPrice": "63800000001"
     }
   ]
 }

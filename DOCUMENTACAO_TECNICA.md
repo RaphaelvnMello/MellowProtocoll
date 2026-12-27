@@ -17,7 +17,7 @@ Ele complementa outros três documentos:
 
 Quando houver divergência numérica, o relatório de experimentos prevalece.
 
-Estado descrito: revisão 5 do código (dezembro de 2026), com árbitro substituto, divisão igual em EM_DISPUTA e verificação do vetor P no construtor.
+Estado descrito: revisão 6 do código (dezembro de 2026). Os contratos são os da revisão 5, com árbitro substituto, divisão igual em EM_DISPUTA e verificação do vetor P no construtor; a revisão 6 acrescenta a comparação de tokens no fork da Polygon, o teste de H3, o recálculo do gás com as regras da Polygon e as execuções na Amoy.
 
 ---
 
@@ -843,7 +843,7 @@ Todas usam Mocha, Chai e os auxiliares de rede do Hardhat (`loadFixture`, `time.
 | `cicloAmoy.ts` | Executa um ciclo nominal e um com disputa na rede de teste Polygon Amoy, três vezes cada, com o `MockERC20` ou com o USDC de teste da Circle (`AMOY_TOKEN`). Antes de cada ciclo, deixa o contratante com exatamente `v` e o prestador com zero. Grava hash, bloco, `gasUsed`, gás intrínseco, gás de execução e preço efetivo em `scripts/out/cicloAmoy_<token>.json`. Exige `AMOY_RPC_URL` e três chaves privadas por variável de ambiente. Na Amoy, usa taxas EIP-1559 explícitas (gorjeta de ao menos 25 Gwei) e cancela transações presas de execuções anteriores. Na rede local, roda o mesmo roteiro como referência (`cicloLocal_mock.json`), com o gás recalculado com as regras da Polygon ao lado |
 | `inspecionarTokens.ts` | No fork, lê a implementação de cada proxy (USDC, BRZ e BRL1) e registra as funções de lista de bloqueio, pausa, registro de acesso e recuperação de saldo encontradas no bytecode |
 | `testeH3Fork.ts` | No fork, personifica os endereços de bloqueio e de pausa do USDC e do BRZ e executa quatro cenários: prestador bloqueado em ENTREGUE, prestador bloqueado em EM_DISPUTA, contrato bloqueado e token pausado |
-| `lib/chicago.ts` | Recalcula o gás de uma transação do Hardhat com as regras do hardfork Chicago da Polygon (PIP-88): percorre o traço opcode a opcode, confere que reproduz o `gasUsed` do Hardhat e reprecifica o primeiro acesso a cada posição de armazenamento e os reembolsos. Conferido contra as 30 transações da Amoy |
+| `lib/chicago.ts` | Recalcula o gás de uma transação do Hardhat com as regras do hardfork Chicago da Polygon (PIP-88): percorre o traço opcode a opcode, confere que reproduz o `gasUsed` do Hardhat e reprecifica o primeiro acesso a cada posição de armazenamento e os reembolsos. Conferido contra as transações da Amoy com o `MockERC20` |
 | `lib/fork.ts` | Endereços dos tokens, preparação do fork, carteiras determinísticas, gravação de saldo no armazenamento do token, implantação de um acordo com P padrão e decodificação do motivo de reversão |
 | `out/owlracle_2026-10-10.json` | Resposta arquivada da API de histórico de preço do gás usada na conversão para reais |
 
@@ -929,7 +929,7 @@ Resumo; os valores completos e as fontes estão no relatório de experimentos.
 | Gás, pior ciclo medido | 571 868, disputa com divisão igual e evidências CIDv1 (R$ 0,0957; 3,19% do teto) |
 | Com implantação e `approve` | 2 412 504 (R$ 0,4037; 13,46% do teto) |
 | Tokens reais (fork da Polygon PoS) | Por acordo, no caso conservador: USDC R$ 0,4147, BRZ R$ 0,4210 e BRL1 R$ 0,4237 (até 14,12% do teto) |
-| Amoy | 30 transações com o `MockERC20` (duas repetições), iguais ao gás recalculado com as regras da Polygon; 45 com o USDC de teste (três repetições), iguais ao USDC da rede principal no fork com as mesmas regras |
+| Amoy | 45 transações com o `MockERC20` (três repetições), iguais ao gás recalculado com as regras da Polygon; 45 com o USDC de teste (três repetições), iguais ao USDC da rede principal no fork com as mesmas regras |
 | Premissa H3 (fork) | Bloqueio de parte ou do contrato e pausa do USDC e do BRZ retêm o valor até a ação do emissor |
 
 ---

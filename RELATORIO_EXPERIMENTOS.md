@@ -33,7 +33,7 @@ Execução original: 2026-08-23 (coleta de `P_gas`). Revisões 1 a 3: 2026-10-09
 
 12. **Cotações desatualizadas em relação à dissertação.** A Seção 3.2 ainda convertia o gás com as cotações de agosto (374,86 Gwei, US$ 0,1091 e R$ 5,1625). Passa a usar as do Capítulo 4 da dissertação: mediana de 328,79 Gwei na janela encerrada em 09/10/2026 (resposta arquivada em [scripts/out/owlracle_2026-10-10.json](scripts/out/owlracle_2026-10-10.json)), POL a US$ 0,1020 (CoinGecko, 10/10/2026) e PTAX de venda de R$ 4,9892 (09/10/2026). Os valores de gás não mudaram e foram confirmados pela reexecução de `scripts/medirGasReal.ts` em 20/10/2026.
 13. **Contagem de testes da variante clonável.** O arquivo `clonableConformidade.test.ts` tem 70 testes, e não 68.
-14. **Premissas de vivacidade.** L1 depende de três premissas (H1 a H3), e não de duas: a resposta do árbitro, o acionamento de σ7 e a não reversão das transferências do *token*.
+14. **Premissas de vivacidade.** L1 depende de três premissas (H1 a H3), e não de duas: a resposta do árbitro, o acionamento de σ7 e a não reversão das transferências do *token*. Superado na revisão 5 (item 15): com o árbitro substituto e a divisão igual, L1 passa a depender só de H2 e H3.
 
 **Correção de σ2 (out. 2026).** `financiar` passou a gravar o estado antes da transferência e a usar `nonReentrant`, no contrato principal e no clone. Um teste com token que aciona o remetente durante `transferFrom` (`MaliciousERC20`, gatilho no remetente) mostrava que, na versão anterior, uma chamada de σ7 após τ_financ levava o contrato a CANCELADO no meio do depósito, estado sobrescrito por FINANCIADO, com emissão de `ContratoCancelado`. Com a correção, a reentrada é bloqueada. Todas as medições abaixo referem-se à versão corrigida (σ2 passou de 58 265 para 60 575 de gás; as funções com `nonReentrant` subiram 66 de gás cada; a implantação caiu para 1 606 196).
 
@@ -51,14 +51,14 @@ Execução original: 2026-08-23 (coleta de `P_gas`). Revisões 1 a 3: 2026-10-09
 
 Efeitos da revisão 5 no gás: σ6 e σ7 em Δt3 passam a gravar τ_disp (cerca de +22 000 cada), σ8 lê as janelas (cerca de +2 300), e a implantação sobe para 1 784 611. As demais funções variam em menos de 100 de gás.
 
-### Revisão 6 (em andamento)
+### Revisão 6
 
 Os contratos do protocolo não mudam nesta revisão; mudam os scripts de medição.
 
 21. **Gás medido só com um token mínimo.** O `MockERC20` não tem proxy, lista de bloqueio nem pausa, e subestima o custo das chamadas ao token. A rede local passa a poder rodar como bifurcação da Polygon PoS num bloco fixo (`FORK=1` no `hardhat.config.ts`), e `scripts/medirGasReal.ts` ganha o parâmetro `TOKEN`, que repete os ciclos com o USDC, o BRZ e o BRL1 reais (Seção 3.4).
 22. **H3 apenas declarada.** `scripts/testeH3Fork.ts` mostra, com o código real do USDC e do BRZ, que o bloqueio de uma parte ou do contrato e a pausa do token fazem as saídas reverterem, e `scripts/inspecionarTokens.ts` registra os controles administrativos dos três tokens (Seção 1.4).
 23. **Repetições da Amoy não comparáveis.** `scripts/cicloAmoy.ts` reutilizava o mesmo token nos dois ciclos, e no segundo o prestador já tinha saldo. O script passa a normalizar os saldos antes de cada ciclo, a repetir cada ciclo (três vezes por padrão), a aceitar o USDC de teste da Circle e a registrar a parcela de execução do gás, que não depende dos endereços (Seção 1.3).
-24. **Gás medido com a tabela do Ethereum.** A execução na Amoy mostrou que a Polygon PoS cobra mais que o Hardhat por toda transação que acessa armazenamento: desde o hardfork Chicago (PIP-88), a primeira leitura de uma posição custa 5 460 em vez de 2 100, e a primeira escrita 2 940 em vez de 2 100. O gás da implantação na rede principal, obtido por `eth_call`, é igual ao da Amoy. `scripts/lib/chicago.ts` recalcula o gás de cada transação do Hardhat com essas regras e reproduz exatamente as 30 transações da Amoy. `medirGasReal.ts` passa a aceitar `REGRAS=chicago`, e as Seções 3.1 a 3.4 passam a trazer o gás da Polygon, de 13% a 18% maior nos ciclos (Seção 3.0).
+24. **Gás medido com a tabela do Ethereum.** A execução na Amoy mostrou que a Polygon PoS cobra mais que o Hardhat por toda transação que acessa armazenamento: desde o hardfork Chicago (PIP-88), a primeira leitura de uma posição custa 5 460 em vez de 2 100, e a primeira escrita 2 940 em vez de 2 100. O gás da implantação na rede principal, obtido por `eth_call`, é igual ao da Amoy. `scripts/lib/chicago.ts` recalcula o gás de cada transação do Hardhat com essas regras e reproduz exatamente as transações da Amoy com o `MockERC20`. `medirGasReal.ts` passa a aceitar `REGRAS=chicago`, e as Seções 3.1 a 3.4 passam a trazer o gás da Polygon, de 13% a 18% maior nos ciclos (Seção 3.0).
 25. **Documentação.** A docstring de `gas.py` citava 374,86 Gwei como valor da dissertação; o valor adotado é 328,79 Gwei. A licença do `package.json` passa de ISC para Apache-2.0, a mesma do arquivo `LICENSE`. Os valores padrão de `P_POL` e `P_USD_BRL` em `gas.py` ainda eram os de agosto (US$ 0,1091 e R$ 5,1625) e passam a ser os adotados (US$ 0,1020 e R$ 4,9892), e o dicionário `GAS` passa aos valores com as regras da Polygon.
 
 A rodada da Amoy com o USDC de teste (três repetições) foi feita em 27/12/2026 e coincide com o fork da rede principal (Seção 1.3).
@@ -161,7 +161,7 @@ Antes de cada ciclo, o script deixa o contratante com exatamente `v` e o prestad
 
 O mesmo script roda na rede local como referência (`npx hardhat run scripts/cicloAmoy.ts`, saída em [scripts/out/cicloLocal_mock.json](scripts/out/cicloLocal_mock.json)), e ali registra também o gás recalculado com as regras da Polygon (Seção 3.0).
 
-**Execução na Amoy (19/12/2026), `MockERC20`, duas repetições** ([scripts/out/cicloAmoy_mock.json](scripts/out/cicloAmoy_mock.json), com os 30 hashes):
+**Execução na Amoy (27/12/2026), `MockERC20`, três repetições** ([scripts/out/cicloAmoy_mock.json](scripts/out/cicloAmoy_mock.json), com os 45 hashes):
 
 | Transação | Execução na Amoy | Execução local, regras da Polygon | Execução local, Hardhat |
 |---|---:|---:|---:|
@@ -175,9 +175,9 @@ O mesmo script roda na rede local como referência (`npx hardhat run scripts/cic
 | σ6 `abrirDisputa` (CIDv1) | 132 301 | 132 301 | 120 541 |
 | σ8 `executarDecisao` (30% de `v`) | 84 395 | 84 395 | 65 075 |
 
-As duas repetições deram valores idênticos entre si, nos dois ciclos. A execução na Amoy é igual à recalculada com as regras da Polygon em todas as transações, e maior que a do Hardhat em todas elas; foi essa diferença que levou à Seção 3.0. O preço efetivo foi de 56 Gwei, mas o preço do gás na Amoy não entra na conversão para reais.
+As três repetições deram valores idênticos entre si, nos dois ciclos. A execução na Amoy é igual à recalculada com as regras da Polygon em todas as transações, e maior que a do Hardhat em todas elas; foi essa diferença que levou à Seção 3.0. O preço efetivo foi de 63,8 Gwei, mas o preço do gás na Amoy não entra na conversão para reais.
 
-O plano previa três repetições. Foram duas porque os *faucets* da Amoy liberam pouco POL por dia e vários exigem saldo na rede principal do Ethereum; como a execução é determinística, a segunda repetição já confirma a repetibilidade.
+Uma primeira rodada, em 19/12/2026, teve duas repetições, por falta de POL de teste, e deu os mesmos valores de execução da tabela; a rodada de 27/12/2026 a substitui no arquivo de saída.
 
 **Execução na Amoy (27/12/2026), USDC de teste da Circle, três repetições** ([scripts/out/cicloAmoy_usdc.json](scripts/out/cicloAmoy_usdc.json), com os 45 hashes; `v` = 1 USDC):
 
@@ -292,7 +292,7 @@ A rede local do Hardhat cobra o gás com a tabela do Ethereum. A Polygon PoS cob
 A diferença foi encontrada na execução da Amoy (Seção 1.3): todas as transações custaram mais que na rede local, sempre em múltiplos exatos de 840. Duas verificações confirmam que a causa é essa e que vale também na rede principal:
 
 1. **Mesmo gás na rede principal e na Amoy.** O gás mínimo da implantação do `MellowProtocol`, obtido por busca binária com `eth_call` e limite de gás fixo, é 1 784 587 no Hardhat e 1 793 827 tanto na rede principal da Polygon quanto na Amoy (19/12/2026).
-2. **Recálculo exato.** [scripts/lib/chicago.ts](scripts/lib/chicago.ts) percorre o traço de cada transação do Hardhat opcode a opcode, confere que reproduz o `gasUsed` dele e recalcula o gás com as constantes do Chicago. Nas 30 transações da Amoy (duas repetições dos dois ciclos), o gás de execução medido é igual ao recalculado, sem exceção.
+2. **Recálculo exato.** [scripts/lib/chicago.ts](scripts/lib/chicago.ts) percorre o traço de cada transação do Hardhat opcode a opcode, confere que reproduz o `gasUsed` dele e recalcula o gás com as constantes do Chicago. Nas transações da Amoy com o `MockERC20` (três repetições dos dois ciclos), o gás de execução medido é igual ao recalculado, sem exceção.
 
 Por isso as Seções 3.1 a 3.4 trazem o gás com as regras da Polygon (`REGRAS=chicago`). A coluna do Hardhat fica para comparação com as revisões anteriores. O acréscimo é de 13% a 18% nos ciclos (mais nos de inexecução, que não passam por σ4 nem σ6: essas duas funções gastam a maior parte do gás gravando as evidências em posições novas, cujo custo o Chicago quase não altera) e de 0,5% na implantação, que escreve poucas posições em relação ao custo do código.
 
@@ -455,7 +455,7 @@ A primeira execução apontou 12 achados. Cinco foram corrigidos: `missing-zero-
 - H3 testada com o código real do USDC e do BRZ (bloqueio de parte, bloqueio do contrato e pausa).
 - Controles administrativos dos três tokens registrados, inclusive o registro de acesso do BRL1.
 - `cicloAmoy.ts` com saldos normalizados, repetições, USDC de teste, taxas explícitas e registro da execução.
-- Execução na Amoy com o `MockERC20` (duas repetições), igual ao gás recalculado com as regras da Polygon.
+- Execução na Amoy com o `MockERC20` (três repetições), igual ao gás recalculado com as regras da Polygon.
 - Execução na Amoy com o USDC de teste (três repetições), igual ao USDC da rede principal no fork com as regras da Polygon.
 - Gás recalculado com as regras do hardfork Chicago em todas as medições (Seções 3.0 a 3.4).
 
