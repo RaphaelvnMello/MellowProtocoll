@@ -1,13 +1,12 @@
 import { expect } from "chai";
-import { loadFixture } from "@nomicfoundation/hardhat-network-helpers";
-import { deployMellowProtocolFixture, avancarAteEmExecucao, avancarAteEntregue } from "./fixtures";
+import { loadFixture, time } from "@nomicfoundation/hardhat-network-helpers";
+import { deployMellowProtocolFixture, avancarAteEmExecucao, avancarAteEntregue, avancarAteEmDisputa } from "./fixtures";
 
 /// Controle de acesso por ATOR (Fase A, item 3 do roteiro): chamadas por
-/// endereços não autorizados para cada σ. A cobertura sistemática das
-/// células (estado, σ) com δ = ∅ — chamadas fora de sequência — está em
-/// matrizEstados.test.ts, que cobre as 52 células vazias da matriz de forma
-/// exaustiva (este arquivo cobria apenas 23/52 de forma ad hoc antes de ser
-/// substituído por aquele teste parametrizado).
+/// endereços não autorizados para cada σ, inclusive cada árbitro fora da sua
+/// janela em EM_DISPUTA. A cobertura sistemática das células (estado, σ) com
+/// δ = ∅ — chamadas fora de sequência — está em matrizEstados.test.ts, que
+/// cobre as 51 células vazias da matriz de forma exaustiva.
 describe("MellowProtocol — controle de acesso por ator", function () {
   describe("chamadas por atores não autorizados", function () {
     it("aceitar() reverte se chamado pelo contratante em vez do prestador", async function () {
@@ -90,6 +89,27 @@ describe("MellowProtocol — controle de acesso por ator", function () {
         ctx.mellow,
         "NaoAutorizado"
       );
+    });
+
+    it("executarDecisao() respeita a janela de cada árbitro: αa2 não decide na de αa, nem αa na de αa2", async function () {
+      const ctx = await loadFixture(deployMellowProtocolFixture);
+      await avancarAteEmDisputa(ctx);
+      const fimPrincipal = (await ctx.mellow.tauDisp()) + BigInt(ctx.deltaT5);
+
+      await expect(ctx.mellow.connect(ctx.arbitragemSubstituta).executarDecisao(0n)).to.be.revertedWithCustomError(
+        ctx.mellow,
+        "PrazoNaoExpirado"
+      );
+      await time.increaseTo(fimPrincipal + 1n);
+      await expect(ctx.mellow.connect(ctx.arbitragem).executarDecisao(0n)).to.be.revertedWithCustomError(
+        ctx.mellow,
+        "PrazoExpirado"
+      );
+      await expect(ctx.mellow.connect(ctx.outro).executarDecisao(0n)).to.be.revertedWithCustomError(
+        ctx.mellow,
+        "NaoAutorizado"
+      );
+      expect(await ctx.mellow.estado()).to.equal(5n); // EM_DISPUTA
     });
 
     it("saldo permanece inalterado após qualquer chamada revertida", async function () {

@@ -1,0 +1,80 @@
+{
+  "bloco": 99300000,
+  "dataBloco": "2026-12-19T04:45:22.000Z",
+  "tokens": {
+    "usdc": {
+      "endereco": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "nome": "USD Coin",
+      "simbolo": "USDC",
+      "decimais": 6,
+      "ofertaTotal": "616133161923519",
+      "proxy": true,
+      "implementacao": "0x235AE97b28466Db30469b89A9fe4cFf0659f82Cb",
+      "adminProxy": null,
+      "tamanhoBytecodeImplementacao": 23464,
+      "funcoes": {
+        "blacklist(address)": "presente",
+        "unBlacklist(address)": "presente",
+        "isBlacklisted(address)": "presente",
+        "blacklister()": "0x000000000000000000000000e99cf1d0418302535936f96ea6625c71bf1695b6",
+        "pause()": "presente",
+        "unpause()": "presente",
+        "paused()": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "pauser()": "0x000000000000000000000000a2fb1d6bc5b7aeec5e7ef7fca16d60880c5c8ae1",
+        "owner()": "0x000000000000000000000000aee29e350dbb28ce77d0595d898be658626d2bcc"
+      }
+    },
+    "brz": {
+      "endereco": "0x4ed141110f6eeeaba9a1df36d8c26f684d2475dc",
+      "nome": "BRZ Token",
+      "simbolo": "BRZ",
+      "decimais": 18,
+      "ofertaTotal": "79430975815506310000000000",
+      "proxy": true,
+      "implementacao": "0x35d1Aa52a43F239dfAD844e0947A4057188356d2",
+      "adminProxy": "0xcC65cB29cAEb946D57f8B41255e4A99B485D866d",
+      "tamanhoBytecodeImplementacao": 9612,
+      "funcoes": {
+        "blacklist(address)": "presente",
+        "unBlacklist(address)": "presente",
+        "isBlacklisted(address)": "presente",
+        "blacklister()": "0x0000000000000000000000009354c28e05d654f7df575d3529c28b039fed28f9",
+        "pause()": "presente",
+        "unpause()": "presente",
+        "paused()": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "pauser()": "0x0000000000000000000000009354c28e05d654f7df575d3529c28b039fed28f9",
+        "owner()": "0x00000000000000000000000065dfe3f90b746da700d9e6714754976bd081ef87"
+      }
+    },
+    "brl1": {
+      "endereco": "0x5C067C80C00eCd2345b05E83A3e758eF799C40B5",
+      "nome": "BRL1",
+      "simbolo": "BRL1",
+      "decimais": 18,
+      "ofertaTotal": "20082561540000000000000000",
+      "proxy": true,
+      "implementacao": "0xf7C3AcEAbAb5b505EFfeaB0603E11f2Ed54020aC",
+      "adminProxy": null,
+      "tamanhoBytecodeImplementacao": 15673,
+      "funcoes": {
+        "pause()": "presente",
+        "unpause()": "presente",
+        "paused()": "0x0000000000000000000000000000000000000000000000000000000000000000",
+        "PAUSER_ROLE()": "0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+        "hasRole(bytes32,address)": "presente",
+        "MINTER_ROLE()": "0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6",
+        "accessRegistry()": "0x0000000000000000000000003ebcb1accf595579dd89fa57176c5803947edb31",
+        "accessRegistryUpdate(address)": "presente",
+        "recoverTokens(address,uint256)": "presente",
+        "BURNER_ROLE()": "0x3c11d16cbaffd01df69ce1c404f6340ee057498f5f00246190ea54220576a848",
+        "RECOVERY_ROLE()": "0x0acf805600123ef007091da3b3ffb39474074c656c127aa68cb0ffec232a8ff8"
+      },
+      "registroAcesso": {
+        "registro": "0x3EbcB1ACcf595579DD89FA57176C5803947Edb31",
+        "acessoEnderecosNovos": true,
+        "tamanhoListaAcesso": 14,
+        "registroPausado": false
+      }
+    }
+  }
+}

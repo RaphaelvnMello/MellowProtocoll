@@ -1,6 +1,6 @@
 // Traço de execução do cenário de demonstração (atividade 4 do DSR).
 //
-// Executa cinco ciclos sobre o acordo de referência do Cap. 4 e registra, a
+// Executa seis ciclos sobre o acordo de referência do Cap. 4 e registra, a
 // cada transação, o dia relativo à implantação, o ator, o evento de Σ, o
 // estado resultante, os saldos (contrato, contratante, prestador), os eventos
 // emitidos e o gás do recibo. Tentativas inválidas são registradas com o erro
@@ -33,7 +33,7 @@ type Passo = {
 };
 
 async function montar() {
-  const [contratante, prestador, arbitragem, terceiro] = await ethers.getSigners();
+  const [contratante, prestador, arbitragem, terceiro, substituto] = await ethers.getSigners();
   const decimals = 6;
   const v = ethers.parseUnits("1000", decimals);
 
@@ -52,10 +52,13 @@ async function montar() {
     5 * DIA,
     CID_SPEC,
     await token.getAddress(),
-    arbitragem.address
+    arbitragem.address,
+    substituto.address,
+    7 * DIA,
+    4 * DIA
   );
   await mellow.waitForDeployment();
-  const atores: Record<string, any> = { contratante, prestador, arbitragem, terceiro };
+  const atores: Record<string, any> = { contratante, prestador, arbitragem, terceiro, substituto };
   return { mellow, token, atores, t0, decimals };
 }
 
@@ -133,9 +136,9 @@ async function main() {
     { dia: 10, ator: "prestador", chamada: "confirmarEntrega (σ4)", fn: (m) => m.confirmarEntrega(["bafybeih_entrega_cid_1"]) },
     { dia: 12, ator: "contratante", chamada: "abrirDisputa (σ6)", fn: (m) => m.abrirDisputa(["cid-disputa"]) },
     { dia: 13, ator: "contratante", chamada: "aprovarPagamento (σ5)", fn: (m) => m.aprovarPagamento() },
-    { dia: 18, ator: "terceiro", chamada: "acionarWatchdog (σ7)", fn: (m) => m.acionarWatchdog() },
-    { dia: 19, ator: "terceiro", chamada: "executarDecisao (σ8)", fn: (m) => m.executarDecisao(ethers.parseUnits("600", 6)) },
-    { dia: 20, ator: "arbitragem", chamada: "executarDecisao (σ8, 600)", fn: (m) => m.executarDecisao(ethers.parseUnits("600", 6)) },
+    { dia: 16, ator: "terceiro", chamada: "acionarWatchdog (σ7)", fn: (m) => m.acionarWatchdog() },
+    { dia: 17, ator: "terceiro", chamada: "executarDecisao (σ8)", fn: (m) => m.executarDecisao(ethers.parseUnits("600", 6)) },
+    { dia: 18, ator: "arbitragem", chamada: "executarDecisao (σ8, 600)", fn: (m) => m.executarDecisao(ethers.parseUnits("600", 6)) },
   ]);
 
   // Ciclo B: silêncio do contratante após a entrega; liberação automática por Δt4.
@@ -168,6 +171,21 @@ async function main() {
   await rodarCiclo("E: cancelamento por Δt2", [
     { dia: 1, ator: "prestador", chamada: "aceitar (σ1)", fn: (m) => m.aceitar() },
     { dia: 6.01, ator: "prestador", chamada: "acionarWatchdog (σ7)", fn: (m) => m.acionarWatchdog() },
+  ]);
+
+  // Ciclo F: disputa sem decisão. O principal perde a janela, o substituto tenta antes da
+  // sua, e σ7 liquida por divisão igual após τ_disp + Δt5 + Δt6 (Δt5 = 7 d, Δt6 = 4 d).
+  await rodarCiclo("F: disputa sem decisão e divisão igual", [
+    { dia: 0.01, ator: "contratante", chamada: "approve (fora de Σ)", fn: async (_m, c) => c.token.connect(c.atores.contratante).approve(c.addr, ethers.parseUnits("1000", 6)) },
+    { dia: 1, ator: "prestador", chamada: "aceitar (σ1)", fn: (m) => m.aceitar() },
+    { dia: 2, ator: "contratante", chamada: "financiar (σ2)", fn: (m) => m.financiar() },
+    { dia: 3, ator: "prestador", chamada: "iniciarExecucao (σ3)", fn: (m) => m.iniciarExecucao() },
+    { dia: 10, ator: "prestador", chamada: "confirmarEntrega (σ4)", fn: (m) => m.confirmarEntrega(["bafybeih_entrega_cid_1"]) },
+    { dia: 12, ator: "prestador", chamada: "abrirDisputa (σ6)", fn: (m) => m.abrirDisputa(["cid-disputa"]) },
+    { dia: 15, ator: "substituto", chamada: "executarDecisao (σ8, 500)", fn: (m) => m.executarDecisao(ethers.parseUnits("500", 6)) },
+    { dia: 20, ator: "arbitragem", chamada: "executarDecisao (σ8, 600)", fn: (m) => m.executarDecisao(ethers.parseUnits("600", 6)) },
+    { dia: 22, ator: "terceiro", chamada: "acionarWatchdog (σ7)", fn: (m) => m.acionarWatchdog() },
+    { dia: 23.01, ator: "terceiro", chamada: "acionarWatchdog (σ7)", fn: (m) => m.acionarWatchdog() },
   ]);
 
   for (const p of passos) {

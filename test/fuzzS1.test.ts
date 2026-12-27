@@ -7,7 +7,7 @@ import { deployMellowProtocolFixture } from "./fixtures";
 ///
 /// Cada campanha parte de uma implantação nova e executa uma sequência
 /// aleatória de passos. Cada passo é uma das oito funções de Σ, invocada por
-/// um ator sorteado entre {αc, αp, αa, terceiro}, ou uma transferência direta
+/// um ator sorteado entre {αc, αp, αa, αa2, terceiro}, ou uma transferência direta
 /// do terceiro ao contrato (componente D do saldo real). Metade dos passos é
 /// guiada para eventos habilitados, a fim de alcançar os estados profundos. Antes de cada passo,
 /// o relógio avança por um intervalo sorteado, com preferência pelas
@@ -22,8 +22,8 @@ import { deployMellowProtocolFixture } from "./fixtures";
 ///   (ii)  estado on-chain = estado do modelo;
 ///   (iii) B(ρ) = 𝓕(s), com B(ρ) acumulado pelos efeitos e_in/e_out do modelo;
 ///   (iv)  saldo real do contrato b = B(ρ) + D;
-///   (v)   o árbitro e o terceiro nunca recebem valor do contrato, e a soma
-///         dos saldos das quatro contas e do contrato se conserva.
+///   (v)   os dois árbitros e o terceiro nunca recebem valor do contrato, e a
+///         soma dos saldos das cinco contas e do contrato se conserva.
 ///
 /// Parâmetros por variável de ambiente: FUZZ_SEED (padrão 20261009),
 /// FUZZ_RUNS (padrão 300 campanhas) e FUZZ_STEPS (padrão 20 passos).
@@ -54,7 +54,7 @@ function mulberry32(a: number) {
   };
 }
 
-type Ator = "c" | "p" | "a" | "x";
+type Ator = "c" | "p" | "a" | "s" | "x";
 type Acao = "s1" | "s2" | "s3" | "s4" | "s5" | "s6" | "s7" | "s8" | "D";
 
 // 𝓕: valor custodiado esperado em cada estado (Capítulo 3).
@@ -74,16 +74,18 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
     let revertidas = 0;
     let passosTotais = 0;
     let comD = 0;
+    let decisoesSubstituto = 0;
+    let divisoesIguais = 0;
 
     for (let run = 0; run < RUNS; run++) {
       const ctx = await loadFixture(deployMellowProtocolFixture);
-      const { mellow, token, contratante, prestador, arbitragem, outro, valorServico: v } = ctx;
+      const { mellow, token, contratante, prestador, arbitragem, arbitragemSubstituta, outro, valorServico: v } = ctx;
       const addr = await mellow.getAddress();
-      const signer = { c: contratante, p: prestador, a: arbitragem, x: outro } as const;
+      const signer = { c: contratante, p: prestador, a: arbitragem, s: arbitragemSubstituta, x: outro } as const;
       const quem = (s: any): Ator =>
-        s.address === contratante.address ? "c" : s.address === prestador.address ? "p" : s.address === arbitragem.address ? "a" : "x";
+        s.address === contratante.address ? "c" : s.address === prestador.address ? "p" : s.address === arbitragem.address ? "a" : s.address === arbitragemSubstituta.address ? "s" : "x";
 
-      const contas = [contratante.address, prestador.address, arbitragem.address, outro.address, addr];
+      const contas = [contratante.address, prestador.address, arbitragem.address, arbitragemSubstituta.address, outro.address, addr];
       const saldoTotal = async () => {
         let t = 0n;
         for (const c of contas) t += await token.balanceOf(c);
@@ -91,6 +93,7 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
       };
       const total0 = await saldoTotal();
       const arb0 = await token.balanceOf(arbitragem.address);
+      const arbS0 = await token.balanceOf(arbitragemSubstituta.address);
       const outro0 = await token.balanceOf(outro.address);
 
       // Estado do modelo de referência.
@@ -98,19 +101,26 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
       let B = 0n; // B(ρ) = Σ (e_in − e_out)
       let D = 0n; // transferências diretas
       let tauEnt = 0n;
+      let tauDisp = 0n;
       const tauAceite = BigInt(ctx.tauAceite);
       const tauFinanc = BigInt(ctx.tauFinanc);
       const tauExec = BigInt(ctx.tauExec);
       const dInsp = BigInt(ctx.deltaTInsp);
+      const dA = BigInt(ctx.deltaT5); // janela do árbitro principal
+      const dS = BigInt(ctx.deltaT6); // janela do árbitro substituto
 
       for (let k = 0; k < STEPS; k++) {
         // ---- avanço do relógio: escolhe o timestamp exato do próximo bloco
         const agora = BigInt(await time.latest());
         const prazos = [tauAceite, tauFinanc, tauExec];
         if (s === S.ENTREGUE) prazos.push(tauEnt + dInsp);
+        if (s === S.EM_DISPUTA) prazos.push(tauDisp + dA, tauDisp + dA + dS);
         const r = rnd();
+        // Em EM_DISPUTA há dois prazos próximos (fim da janela de αa e fim da
+        // de αa2); a vizinhança dos prazos recebe peso maior nesse estado.
+        const limiteCurto = s === S.EM_DISPUTA ? 0.3 : 0.7;
         let alvo: bigint;
-        if (r < 0.7) {
+        if (r < limiteCurto) {
           alvo = agora + 1n + BigInt(Math.floor(rnd() * 3600)); // até 1 h
         } else if (r < 0.9) {
           // prazo da guarda do estado corrente (70%) ou um prazo qualquer
@@ -120,6 +130,7 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
             [S.FINANCIADO]: tauExec,
             [S.EM_EXECUCAO]: tauExec,
             [S.ENTREGUE]: tauEnt + dInsp,
+            [S.EM_DISPUTA]: rnd() < 0.5 ? tauDisp + dA : tauDisp + dA + dS,
           };
           const p = atual[s] !== undefined && rnd() < 0.7 ? atual[s]! : pick(prazos);
           alvo = p + BigInt(pick([-1, 0, 1])); // vizinhança de um prazo
@@ -140,7 +151,7 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
           [S.FINANCIADO]: [["s3", "p"], ["s7", "c"]],
           [S.EM_EXECUCAO]: [["s4", "p"], ["s7", "a"]],
           [S.ENTREGUE]: [["s5", "c"], ["s6", "c"], ["s6", "p"], ["s7", "x"]],
-          [S.EM_DISPUTA]: [["s8", "a"]],
+          [S.EM_DISPUTA]: [["s8", "a"], ["s8", "s"], ["s7", "x"]],
           [S.CONCLUIDO]: [],
           [S.CANCELADO]: [],
         };
@@ -150,7 +161,7 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
           [acao, ator] = pick(habilitados[s]);
         } else {
           acao = pick(["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s7", "s8", "D"] as const);
-          ator = acao === "D" ? "x" : pick(["c", "p", "a", "x", "c", "p"] as const);
+          ator = acao === "D" ? "x" : pick(["c", "p", "a", "s", "x", "c", "p"] as const);
         }
         const valorS8 = pick([0n, 1n, v / 2n, v - 1n, v, v + 1n, BigInt(Math.floor(rnd() * Number(v)))]);
 
@@ -171,9 +182,18 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
             else if (s === S.ACEITO) { ok = t > tauFinanc; prox = S.CANCELADO; }
             else if (s === S.FINANCIADO || s === S.EM_EXECUCAO) { ok = t > tauExec; prox = S.EM_DISPUTA; }
             else if (s === S.ENTREGUE) { ok = t > tauEnt + dInsp; prox = S.CONCLUIDO; eOut = v; }
+            else if (s === S.EM_DISPUTA) { ok = t > tauDisp + dA + dS; prox = S.CONCLUIDO; eOut = v; }
             else ok = false;
             break;
-          case "s8": ok = ator === "a" && s === S.EM_DISPUTA && valorS8 <= v; prox = S.CONCLUIDO; eOut = v; break;
+          case "s8": {
+            // janelas exclusivas: αa até τ_disp + Δt5; αa2 em (τ_disp + Δt5, τ_disp + Δt5 + Δt6]
+            const naJanela =
+              (ator === "a" && t <= tauDisp + dA) || (ator === "s" && t > tauDisp + dA && t <= tauDisp + dA + dS);
+            ok = naJanela && s === S.EM_DISPUTA && valorS8 <= v;
+            prox = S.CONCLUIDO;
+            eOut = v;
+            break;
+          }
           case "D": ok = true; break;
         }
 
@@ -218,9 +238,16 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
           const chave = `${S[s]}-${acao}`;
           transicoes.set(chave, (transicoes.get(chave) ?? 0) + 1);
           if (acao === "s4") tauEnt = t;
+          if (acao === "s6" || (acao === "s7" && (s === S.FINANCIADO || s === S.EM_EXECUCAO))) tauDisp = t;
+          if (acao === "s8" && ator === "s") decisoesSubstituto++;
+          if (acao === "s7" && s === S.EM_DISPUTA) divisoesIguais++;
           // efeitos financeiros: e_out vai ao destinatário correto
           if (acao === "s5" || (acao === "s7" && s === S.ENTREGUE)) {
             expect((await token.balanceOf(prestador.address)) - antesP).to.equal(v);
+          }
+          if (acao === "s7" && s === S.EM_DISPUTA) {
+            expect((await token.balanceOf(prestador.address)) - antesP).to.equal(v / 2n);
+            expect((await token.balanceOf(contratante.address)) - antesC).to.equal(v - v / 2n);
           }
           if (acao === "s8") {
             expect((await token.balanceOf(prestador.address)) - antesP).to.equal(valorS8);
@@ -238,8 +265,9 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
         expect(B, `S1 em ${rotulo}`).to.equal(F(s, v));
         // (iv) saldo real = B(ρ) + D
         expect(await token.balanceOf(addr), `saldo real em ${rotulo}`).to.equal(B + D);
-        // (v) nenhum valor ao árbitro ou ao terceiro; conservação
+        // (v) nenhum valor aos árbitros ou ao terceiro; conservação
         expect(await token.balanceOf(arbitragem.address)).to.equal(arb0);
+        expect(await token.balanceOf(arbitragemSubstituta.address)).to.equal(arbS0);
         expect(await token.balanceOf(outro.address)).to.equal(outro0 - D);
         expect(await saldoTotal()).to.equal(total0);
       }
@@ -249,14 +277,18 @@ describe("Fuzzing do invariante S1 (modelo de referência × contrato)", functio
     const linhas = [...transicoes.entries()].sort().map(([k, n]) => `    ${k}: ${n}`);
     console.log(
       `\n    Fuzzing S1: semente ${SEED}, ${RUNS} campanhas, ${passosTotais} passos, ` +
-        `${aceitas} transições aceitas, ${revertidas} chamadas revertidas, ${comD} transferências diretas\n` +
+        `${aceitas} transições aceitas, ${revertidas} chamadas revertidas, ${comD} transferências diretas, ` +
+        `${decisoesSubstituto} decisões do substituto, ${divisoesIguais} divisões iguais\n` +
         `    Pares (estado, evento) aceitos distintos: ${transicoes.size}\n` +
         linhas.join("\n")
     );
 
-    // As 12 transições definidas de δ devem ter sido exercitadas.
-    // (σ7 em CRIADO, ACEITO, FINANCIADO, EM_EXECUCAO, ENTREGUE conta como 5 pares,
-    // e σ1..σ6, σ8 como 7 pares; total 12.)
-    expect(transicoes.size).to.equal(12);
+    // As 13 transições definidas de δ devem ter sido exercitadas.
+    // (σ7 em CRIADO, ACEITO, FINANCIADO, EM_EXECUCAO, ENTREGUE e EM_DISPUTA conta
+    // como 6 pares, e σ1..σ6, σ8 como 7 pares; total 13.) As duas janelas de σ8
+    // e a divisão igual também devem ter ocorrido.
+    expect(transicoes.size).to.equal(13);
+    expect(decisoesSubstituto).to.be.greaterThan(0);
+    expect(divisoesIguais).to.be.greaterThan(0);
   });
 });

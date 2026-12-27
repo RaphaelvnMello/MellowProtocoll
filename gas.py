@@ -11,16 +11,16 @@ ser gravada no repositório:
 
 Os valores de gás abaixo são os medidos por recibo em scripts/medirGasReal.ts.
 
-Reprodutibilidade: a API devolve os 30 dias anteriores à data da execução.
-A mediana usada na dissertação (374,86 Gwei) corresponde à execução de
-23/08/2026; uma execução posterior cobre outra janela e produz outro valor.
-Guarde a resposta bruta da API junto aos dados do experimento.
+Reprodutibilidade: a API devolve os 30 dias anteriores à data da execução,
+e cada execução cobre outra janela e produz outro valor. Por isso a resposta
+bruta da API é guardada junto aos dados do experimento.
 
 Observado em 10/10/2026: o endpoint devolve no máximo os 30 candles mais
 recentes (os parâmetros candles > 30 e `to` são ignorados) e não inclui o
 campo tokenPrice. P_POL deve vir de outra fonte com histórico diário e ser
 informado pela variável de ambiente P_POL. A consulta de 10/10/2026 está em
-scripts/out/owlracle_2026-10-10.json (mediana de 328,79 Gwei).
+scripts/out/owlracle_2026-10-10.json (mediana de 328,79 Gwei), que é o valor
+adotado na dissertação e no RELATORIO_EXPERIMENTOS.md.
 """
 
 import os
@@ -64,21 +64,32 @@ if fechamentos_token:
 # --- 3) Conversão para BRL ---
 # P_POL: a Owlracle não devolve o preço do token (verificado em 10/10/2026); informar P_POL
 #        por variável de ambiente, a partir de fonte com histórico diário.
-# P_USD_BRL: PTAX de venda do Banco Central do último dia útil anterior à coleta
-#            (a coleta de 23/08/2026 caiu em um domingo, sem PTAX nesse dia).
-P_POL = fechamentos_token[0] if fechamentos_token else float(os.environ.get("P_POL", "0.1091"))  # CoinMarketCap, fechamento diário (UTC) de 23/08/2026: 0,10914304
-P_USD_BRL = float(os.environ.get("P_USD_BRL", "5.1625"))  # PTAX venda 21/08/2026 (BCB)
+# P_USD_BRL: PTAX de venda do Banco Central do último dia útil anterior à coleta.
+# Os padrões são os valores adotados na dissertação: POL a US$ 0,1020 (CoinGecko,
+# fechamento de 10/10/2026, UTC) e PTAX de venda de R$ 4,9892 (09/10/2026).
+P_POL = fechamentos_token[0] if fechamentos_token else float(os.environ.get("P_POL", "0.1020"))
+P_USD_BRL = float(os.environ.get("P_USD_BRL", "4.9892"))
 
 GAS = {
-    # Valores medidos por recibo em scripts/medirGasReal.ts (revisão com
-    # financiar protegido por nonReentrant; ver RELATORIO_EXPERIMENTOS.md).
-    "Ciclo nominal (sigma1->sigma5)": 289_887,
-    "Ciclo via watchdog Delta t4": 293_417,
-    "Ciclo com disputa, decisão parcial": 391_050,
-    "Ciclo nominal, evidência CIDv1": 335_189,
-    "Ciclo com disputa, evidências CIDv1": 481_728,
-    "Implantação + approve + ciclo nominal, CIDv1": 1_606_196 + 45_945 + 335_189,
-    "Implantação + approve + ciclo com disputa, CIDv1": 1_606_196 + 45_945 + 481_728,
+    # Valores medidos por recibo em scripts/medirGasReal.ts com REGRAS=chicago, isto é,
+    # com as regras de gás da Polygon PoS desde o hardfork Chicago (PIP-88), conferidas
+    # contra a Amoy. Ver RELATORIO_EXPERIMENTOS.md, Seções 3.0 a 3.4.
+    "Ciclo nominal (sigma1->sigma5)": 334_275,
+    "Ciclo via watchdog Delta t4": 341_195,
+    "Ciclo com disputa, decisão parcial": 476_696,
+    "Ciclo com disputa, decisão do substituto": 476_828,
+    "Ciclo com disputa, divisão igual": 477_833,
+    "Ciclo de inexecução, decisão do principal": 291_226,
+    "Ciclo de inexecução, divisão igual": 320_934,
+    "Ciclo nominal, evidência CIDv1": 381_257,
+    "Ciclo com disputa, evidências CIDv1": 570_731,
+    "Ciclo com disputa e divisão igual, CIDv1": 571_868,
+    "Implantação + approve + ciclo nominal, CIDv1": 1_793_851 + 46_785 + 381_257,
+    "Implantação + approve + disputa e divisão igual, CIDv1": 1_793_851 + 46_785 + 571_868,
+    # Mesmo caso conservador com os tokens reais, no fork da Polygon PoS (Seção 3.4).
+    "Idem, com USDC": 2_478_322,
+    "Idem, com BRZ": 2_516_190,
+    "Idem, com BRL1": 2_532_113,
 }
 TETO = 200 * 0.015
 
@@ -90,4 +101,4 @@ def custo_brl(gas_units: int, p_gas_gwei: float) -> float:
 print(f"\n=== Conversão para BRL (P_gas={mediana_gwei:.2f} Gwei, P_POL=US$ {P_POL}, P_USD/BRL=R$ {P_USD_BRL}) ===")
 for nome, g in GAS.items():
     c = custo_brl(g, mediana_gwei)
-    print(f"{nome:<48} {g:>10,} gás  R$ {c:.4f}  ({100 * c / TETO:.2f}% do teto de R$ {TETO:.2f})")
+    print(f"{nome:<56} {g:>10,} gás  R$ {c:.4f}  ({100 * c / TETO:.2f}% do teto de R$ {TETO:.2f})")

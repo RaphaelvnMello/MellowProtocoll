@@ -13,7 +13,18 @@ const config: HardhatUserConfig = {
     },
   },
   networks: {
-    hardhat: {},
+    // Com FORK=1, a rede local passa a ser uma bifurcação da Polygon PoS no bloco FORK_BLOCK
+    // (padrão: 99 300 000, de 19/12/2026), executando o código real dos tokens. Exige
+    // POLYGON_RPC_URL com acesso a estado histórico. Sem FORK=1, a rede local é a de sempre.
+    hardhat:
+      process.env.FORK === "1"
+        ? {
+            forking: {
+              url: process.env.POLYGON_RPC_URL ?? "",
+              blockNumber: Number(process.env.FORK_BLOCK ?? 99_300_000),
+            },
+          }
+        : {},
     // Rede de teste Polygon Amoy (scripts/cicloAmoy.ts). Só é usada com --network amoy;
     // sem as variáveis de ambiente, a configuração fica vazia e não afeta os testes locais.
     amoy: {

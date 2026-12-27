@@ -1,11 +1,12 @@
 import { expect } from "chai";
 import { loadFixture, time } from "@nomicfoundation/hardhat-network-helpers";
-import { deployMellowProtocolFixture, avancarAteEmExecucao, avancarAteEntregue } from "./fixtures";
+import { ethers } from "hardhat";
+import { deployMellowProtocolFixture, avancarAteEmExecucao, avancarAteEntregue, parametrosPadrao, implantar } from "./fixtures";
 
-/// Um teste isolado por timer (Δt1–Δt4), usando evm_increaseTime/evm_mine
+/// Um teste isolado por relógio (Δt1–Δt4 e a disputa), usando evm_increaseTime/evm_mine
 /// (via @nomicfoundation/hardhat-network-helpers `time`) para simular a
 /// expiração de cada prazo (Fase A, item 2 do roteiro).
-describe("MellowProtocol — watchdog timers (Δt1–Δt4)", function () {
+describe("MellowProtocol — watchdog timers (Δt1–Δt4 e EM_DISPUTA)", function () {
   const Estado = {
     CRIADO: 0n,
     ACEITO: 1n,
@@ -131,14 +132,99 @@ describe("MellowProtocol — watchdog timers (Δt1–Δt4)", function () {
     });
   });
 
-  describe("estados sem relógio ativo (EM_DISPUTA, CONCLUIDO, CANCELADO)", function () {
-    it("reverte com EstadoInvalido em EM_DISPUTA", async function () {
-      const ctx = await loadFixture(deployMellowProtocolFixture);
+  describe("EM_DISPUTA além de τ_disp + Δt5 + Δt6 → CONCLUIDO com divisão igual", function () {
+    async function emDisputa(ctx: Awaited<ReturnType<typeof deployMellowProtocolFixture>>) {
       await avancarAteEntregue(ctx);
       await ctx.mellow.connect(ctx.contratante).abrirDisputa(["cid"]);
-      await expect(ctx.mellow.acionarWatchdog()).to.be.revertedWithCustomError(ctx.mellow, "EstadoInvalido");
+      return (await ctx.mellow.tauDisp()) + BigInt(ctx.deltaT5) + BigInt(ctx.deltaT6);
+    }
+
+    it("reverte com PrazoNaoExpirado até t = τ_disp + Δt5 + Δt6, inclusive", async function () {
+      const ctx = await loadFixture(deployMellowProtocolFixture);
+      const fim = await emDisputa(ctx);
+      await expect(ctx.mellow.acionarWatchdog()).to.be.revertedWithCustomError(ctx.mellow, "PrazoNaoExpirado");
+      await time.setNextBlockTimestamp(fim);
+      await expect(ctx.mellow.acionarWatchdog()).to.be.revertedWithCustomError(ctx.mellow, "PrazoNaoExpirado");
+      expect(await ctx.mellow.estado()).to.equal(Estado.EM_DISPUTA);
     });
 
+    it("em t = τ_disp + Δt5 + Δt6 + 1, qualquer conta liquida: ⌊v/2⌋ a αp e o restante a αc", async function () {
+      const ctx = await loadFixture(deployMellowProtocolFixture);
+      const fim = await emDisputa(ctx);
+      const { mellow, token, contratante, prestador, arbitragem, arbitragemSubstituta, outro, valorServico } = ctx;
+
+      await time.setNextBlockTimestamp(fim + 1n);
+      const tx = mellow.connect(outro).acionarWatchdog();
+      await expect(tx).to.emit(mellow, "WatchdogAcionado").withArgs(Estado.EM_DISPUTA, Estado.CONCLUIDO);
+      await expect(tx)
+        .to.emit(mellow, "DisputaResolvida")
+        .withArgs(contratante.address, prestador.address, valorServico / 2n);
+
+      expect(await mellow.estado()).to.equal(Estado.CONCLUIDO);
+      expect(await token.balanceOf(await mellow.getAddress())).to.equal(0n);
+      expect(await token.balanceOf(prestador.address)).to.equal(valorServico / 2n);
+      expect(await token.balanceOf(contratante.address)).to.equal(valorServico - valorServico / 2n);
+      expect(await token.balanceOf(arbitragem.address)).to.equal(0n);
+      expect(await token.balanceOf(arbitragemSubstituta.address)).to.equal(0n);
+    });
+
+    it("WatchdogAcionado precede DisputaResolvida no recibo", async function () {
+      const ctx = await loadFixture(deployMellowProtocolFixture);
+      const fim = await emDisputa(ctx);
+      await time.setNextBlockTimestamp(fim + 1n);
+      const recibo = await (await ctx.mellow.acionarWatchdog()).wait();
+      const nomes = recibo!.logs
+        .map((l: any) => {
+          try {
+            return ctx.mellow.interface.parseLog(l)?.name;
+          } catch {
+            return undefined;
+          }
+        })
+        .filter((n: any) => n);
+      expect(nomes).to.deep.equal(["WatchdogAcionado", "DisputaResolvida"]);
+    });
+
+    it("com v ímpar, a unidade que sobra fica com αc e a soma é exatamente v", async function () {
+      const [contratante, prestador] = await ethers.getSigners();
+      const vImpar = 1_000_000_001n;
+      const token = await (await ethers.getContractFactory("MockERC20")).deploy("Mock USD", "mUSD", 6);
+      await token.mint(contratante.address, vImpar);
+      const mellow = await implantar(await parametrosPadrao(await token.getAddress(), { v: vImpar }));
+      await token.connect(contratante).approve(await mellow.getAddress(), vImpar);
+
+      await mellow.connect(prestador).aceitar();
+      await mellow.connect(contratante).financiar();
+      await mellow.connect(prestador).iniciarExecucao();
+      await mellow.connect(prestador).confirmarEntrega(["cid"]);
+      await mellow.connect(contratante).abrirDisputa(["cid"]);
+      const fim = (await mellow.tauDisp()) + (await mellow.deltaT5()) + (await mellow.deltaT6());
+      await time.increaseTo(fim + 1n);
+      await mellow.acionarWatchdog();
+
+      expect(await token.balanceOf(prestador.address)).to.equal(500_000_000n);
+      expect(await token.balanceOf(contratante.address)).to.equal(500_000_001n);
+      expect(await token.balanceOf(await mellow.getAddress())).to.equal(0n);
+    });
+
+    it("também liquida quando EM_DISPUTA veio de Δt3 (τ_disp gravado pelo σ7 da inexecução)", async function () {
+      const ctx = await loadFixture(deployMellowProtocolFixture);
+      await avancarAteEmExecucao(ctx);
+      await time.increaseTo(ctx.tauExec + 1);
+      await ctx.mellow.acionarWatchdog();
+      const fim = (await ctx.mellow.tauDisp()) + BigInt(ctx.deltaT5) + BigInt(ctx.deltaT6);
+
+      await time.setNextBlockTimestamp(fim);
+      await expect(ctx.mellow.acionarWatchdog()).to.be.revertedWithCustomError(ctx.mellow, "PrazoNaoExpirado");
+      await time.setNextBlockTimestamp(fim + 1n);
+      await expect(ctx.mellow.acionarWatchdog())
+        .to.emit(ctx.mellow, "WatchdogAcionado")
+        .withArgs(Estado.EM_DISPUTA, Estado.CONCLUIDO);
+      expect(await ctx.token.balanceOf(ctx.prestador.address)).to.equal(ctx.valorServico / 2n);
+    });
+  });
+
+  describe("estados absorventes, sem relógio ativo (CONCLUIDO, CANCELADO)", function () {
     it("reverte com EstadoInvalido em CONCLUIDO", async function () {
       const ctx = await loadFixture(deployMellowProtocolFixture);
       await avancarAteEntregue(ctx);

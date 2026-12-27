@@ -53,7 +53,7 @@
     "eventos": [
       "ContratoFinanciado"
     ],
-    "gas": "60575"
+    "gas": "60509"
   },
   {
     "ciclo": "A: disputa e decisão parcial",
@@ -98,7 +98,7 @@
     "eventos": [
       "DisputaAberta"
     ],
-    "gas": "75637"
+    "gas": "97756"
   },
   {
     "ciclo": "A: disputa e decisão parcial",
@@ -115,10 +115,10 @@
   },
   {
     "ciclo": "A: disputa e decisão parcial",
-    "dia": 18,
+    "dia": 16,
     "ator": "terceiro",
     "chamada": "acionarWatchdog (σ7)",
-    "resultado": "revertida (EstadoInvalido)",
+    "resultado": "revertida (PrazoNaoExpirado)",
     "estado": "EM_DISPUTA",
     "saldoContrato": "1000.0",
     "saldoContratante": "0.0",
@@ -128,7 +128,7 @@
   },
   {
     "ciclo": "A: disputa e decisão parcial",
-    "dia": 19,
+    "dia": 17,
     "ator": "terceiro",
     "chamada": "executarDecisao (σ8)",
     "resultado": "revertida (NaoAutorizado)",
@@ -141,7 +141,7 @@
   },
   {
     "ciclo": "A: disputa e decisão parcial",
-    "dia": 20,
+    "dia": 18,
     "ator": "arbitragem",
     "chamada": "executarDecisao (σ8, 600)",
     "resultado": "ok",
@@ -152,7 +152,7 @@
     "eventos": [
       "DisputaResolvida"
     ],
-    "gas": "84030"
+    "gas": "86303"
   },
   {
     "ciclo": "B: liberação automática por Δt4",
@@ -208,7 +208,7 @@
     "eventos": [
       "ContratoFinanciado"
     ],
-    "gas": "60575"
+    "gas": "60509"
   },
   {
     "ciclo": "B: liberação automática por Δt4",
@@ -267,7 +267,7 @@
       "WatchdogAcionado",
       "PagamentoAprovado"
     ],
-    "gas": "62046"
+    "gas": "62010"
   },
   {
     "ciclo": "C: inexecução, Δt3 e devolução",
@@ -323,7 +323,7 @@
     "eventos": [
       "ContratoFinanciado"
     ],
-    "gas": "60575"
+    "gas": "60509"
   },
   {
     "ciclo": "C: inexecução, Δt3 e devolução",
@@ -353,7 +353,7 @@
     "eventos": [
       "WatchdogAcionado"
     ],
-    "gas": "30414"
+    "gas": "52453"
   },
   {
     "ciclo": "C: inexecução, Δt3 e devolução",
@@ -368,7 +368,7 @@
     "eventos": [
       "DisputaResolvida"
     ],
-    "gas": "58830"
+    "gas": "61104"
   },
   {
     "ciclo": "D: cancelamento por Δt1",
@@ -397,7 +397,7 @@
       "WatchdogAcionado",
       "ContratoCancelado"
     ],
-    "gas": "48082"
+    "gas": "48016"
   },
   {
     "ciclo": "E: cancelamento por Δt2",
@@ -441,6 +441,162 @@
       "WatchdogAcionado",
       "ContratoCancelado"
     ],
-    "gas": "31103"
+    "gas": "31037"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 0,
+    "ator": "contratante",
+    "chamada": "implantação",
+    "resultado": "ok",
+    "estado": "CRIADO",
+    "saldoContrato": "0.0",
+    "saldoContratante": "1000.0",
+    "saldoPrestador": "0.0",
+    "eventos": [],
+    "gas": "-"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 0.01,
+    "ator": "contratante",
+    "chamada": "approve (fora de Σ)",
+    "resultado": "ok",
+    "estado": "CRIADO",
+    "saldoContrato": "0.0",
+    "saldoContratante": "1000.0",
+    "saldoPrestador": "0.0",
+    "eventos": [],
+    "gas": "45933"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 1,
+    "ator": "prestador",
+    "chamada": "aceitar (σ1)",
+    "resultado": "ok",
+    "estado": "ACEITO",
+    "saldoContrato": "0.0",
+    "saldoContratante": "1000.0",
+    "saldoPrestador": "0.0",
+    "eventos": [
+      "ContratoAceito"
+    ],
+    "gas": "44812"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 2,
+    "ator": "contratante",
+    "chamada": "financiar (σ2)",
+    "resultado": "ok",
+    "estado": "FINANCIADO",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [
+      "ContratoFinanciado"
+    ],
+    "gas": "60509"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 3,
+    "ator": "prestador",
+    "chamada": "iniciarExecucao (σ3)",
+    "resultado": "ok",
+    "estado": "EM_EXECUCAO",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [
+      "ExecucaoIniciada"
+    ],
+    "gas": "27828"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 10,
+    "ator": "prestador",
+    "chamada": "confirmarEntrega (σ4)",
+    "resultado": "ok",
+    "estado": "ENTREGUE",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [
+      "EntregaConfirmada"
+    ],
+    "gas": "98156"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 12,
+    "ator": "prestador",
+    "chamada": "abrirDisputa (σ6)",
+    "resultado": "ok",
+    "estado": "EM_DISPUTA",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [
+      "DisputaAberta"
+    ],
+    "gas": "97789"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 15,
+    "ator": "substituto",
+    "chamada": "executarDecisao (σ8, 500)",
+    "resultado": "revertida (PrazoNaoExpirado)",
+    "estado": "EM_DISPUTA",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [],
+    "gas": "-"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 20,
+    "ator": "arbitragem",
+    "chamada": "executarDecisao (σ8, 600)",
+    "resultado": "revertida (PrazoExpirado)",
+    "estado": "EM_DISPUTA",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [],
+    "gas": "-"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 22,
+    "ator": "terceiro",
+    "chamada": "acionarWatchdog (σ7)",
+    "resultado": "revertida (PrazoNaoExpirado)",
+    "estado": "EM_DISPUTA",
+    "saldoContrato": "1000.0",
+    "saldoContratante": "0.0",
+    "saldoPrestador": "0.0",
+    "eventos": [],
+    "gas": "-"
+  },
+  {
+    "ciclo": "F: disputa sem decisão e divisão igual",
+    "dia": 23.01,
+    "ator": "terceiro",
+    "chamada": "acionarWatchdog (σ7)",
+    "resultado": "ok",
+    "estado": "CONCLUIDO",
+    "saldoContrato": "0.0",
+    "saldoContratante": "500.0",
+    "saldoPrestador": "500.0",
+    "eventos": [
+      "WatchdogAcionado",
+      "DisputaResolvida"
+    ],
+    "gas": "87452"
   }
 ]

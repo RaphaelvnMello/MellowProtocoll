@@ -18,16 +18,17 @@ import {IArbitration} from "./interfaces/IArbitration.sol";
 ///   S (Seção 2 do roteiro) → enum EstadoContrato, rótulos e ordem idênticos.
 ///   Σ (Seção 3)            → as 8 funções external abaixo, mesma assinatura.
 ///   δ (Seção 4)            → um modifier `emEstado` por função + atribuição
-///                             de estado ao final; pares ausentes na matriz
-///                             não recebem modifier habilitado (revert
-///                             implícito, sem cláusula `else revert`).
-///   C (Seção 5)            → acionarWatchdog() despacha os 4 relógios.
+///                             de estado; pares ausentes na matriz não
+///                             recebem modifier habilitado (revert implícito,
+///                             sem cláusula `else revert`).
+///   C (Seção 5)            → acionarWatchdog() despacha os 5 relógios.
 ///
 /// Mapeamento ASCII do vetor de parâmetros P = ⟨αc, αp, v, τ_aceite,
-/// τ_financ, τ_exec, Δt_insp, CID_spec⟩ (Solidity não aceita identificadores
-/// gregos): αc→contratante, αp→prestador, v→v, τ_x→tauX, Δt_insp→deltaTInsp,
-/// CID_spec→cidSpec. `token` e `arbitragem` são parâmetros adicionais de
-/// implementação, não literais em P (ver Seção 1 do roteiro).
+/// τ_financ, τ_exec, Δt_insp, CID_spec, αa, αa2, Δt5, Δt6⟩ (Solidity não
+/// aceita identificadores gregos): αc→contratante, αp→prestador, v→v,
+/// τ_x→tauX, Δt_insp→deltaTInsp, CID_spec→cidSpec, αa→arbitragem,
+/// αa2→arbitragemSubstituta, Δt5→deltaT5, Δt6→deltaT6. `token` é parâmetro
+/// adicional de implementação, não literal em P (ver Seção 1 do roteiro).
 contract MellowProtocol is ReentrancyGuard, IArbitration {
     using SafeERC20 for IERC20;
 
@@ -67,10 +68,16 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
     ///         extensão de design no capítulo de experimentos.
     IERC20 public immutable token;
 
-    /// @notice Parâmetro adicional de implementação: endereço autorizado do
-    ///         módulo/agente de arbitragem (ator de σ8), tratado como
-    ///         caixa-preta — ver contracts/interfaces/IArbitration.sol.
+    /// @notice αa — árbitro principal, único ator de σ8 até τ_disp + Δt5.
+    ///         Tratado como caixa-preta — ver contracts/interfaces/IArbitration.sol.
     address public immutable arbitragem;
+
+    /// @notice αa2 — árbitro substituto, único ator de σ8 no intervalo
+    ///         (τ_disp + Δt5, τ_disp + Δt5 + Δt6].
+    address public immutable arbitragemSubstituta;
+
+    uint256 public immutable deltaT5; // Δt5 — prazo do árbitro principal (relativo a τ_disp)
+    uint256 public immutable deltaT6; // Δt6 — prazo do árbitro substituto (relativo a τ_disp + Δt5)
 
     // ---------------------------------------------------------------------
     // Estado dinâmico (fora do vetor P)
@@ -81,6 +88,10 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
     ///         dinamicamente em block.timestamp (Seção 5), ao contrário de
     ///         τ_aceite/τ_financ/τ_exec, que são fixados no deploy.
     uint256 public tauEnt;
+
+    /// @notice τ_disp — timestamp da entrada em EM_DISPUTA, gravado tanto por
+    ///         σ6 quanto por σ7 em Δt3. Marca o início das janelas dos árbitros.
+    uint256 public tauDisp;
 
     string[] private _cidsEntrega;
     string[] private _cidsDisputa;
@@ -97,10 +108,11 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
     event WatchdogAcionado(EstadoContrato de, EstadoContrato para);
     event ContratoCancelado();
 
-    /// @notice Evento obrigatório (Seção 7 do roteiro), emitido em executarDecisao.
+    /// @notice Evento de arbitragem (Seção 7 do roteiro), emitido nas duas
+    ///         saídas de EM_DISPUTA: decisão de árbitro (σ8) e divisão igual
+    ///         (σ7). Na divisão igual, é precedido por WatchdogAcionado.
     ///         `indexed` nos dois endereços melhora a filtragem de logs sem
-    ///         alterar a assinatura (nomes, ordem e tipos dos parâmetros
-    ///         permanecem exatamente os do texto literal da Seção 7).
+    ///         alterar a assinatura.
     event DisputaResolvida(address indexed contratante, address indexed prestador, uint256 valorLiberado);
 
     // ---------------------------------------------------------------------
@@ -110,8 +122,10 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
     error NaoAutorizado();
     error DepositoInvalido();
     error PrazoNaoExpirado();
+    error PrazoExpirado();
     error ValorInvalido();
     error EnderecoInvalido();
+    error ArbitroInvalido();
     error PrazosInvalidos();
 
     // ---------------------------------------------------------------------
@@ -137,8 +151,8 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
         _;
     }
 
-    modifier apenasArbitragem() {
-        if (msg.sender != arbitragem) revert NaoAutorizado();
+    modifier apenasArbitros() {
+        if (msg.sender != arbitragem && msg.sender != arbitragemSubstituta) revert NaoAutorizado();
         _;
     }
 
@@ -152,18 +166,30 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
         uint256 _deltaTInsp,
         string memory _cidSpec,
         IERC20 _token,
-        address _arbitragem
+        address _arbitragem,
+        address _arbitragemSubstituta,
+        uint256 _deltaT5,
+        uint256 _deltaT6
     ) {
-        if (_contratante == address(0) || _prestador == address(0) || _arbitragem == address(0)) {
-            revert EnderecoInvalido();
-        }
+        if (_contratante == address(0) || _prestador == address(0)) revert EnderecoInvalido();
+        if (_arbitragem == address(0) || _arbitragemSubstituta == address(0)) revert EnderecoInvalido();
         if (address(_token) == address(0)) revert EnderecoInvalido();
+        if (_contratante == _prestador) revert EnderecoInvalido();
+        // Os árbitros não podem ser partes do acordo nem coincidir entre si.
+        if (_arbitragem == _contratante || _arbitragem == _prestador) revert ArbitroInvalido();
+        if (
+            _arbitragemSubstituta == _contratante ||
+            _arbitragemSubstituta == _prestador ||
+            _arbitragemSubstituta == _arbitragem
+        ) revert ArbitroInvalido();
         if (_v == 0) revert ValorInvalido();
-        // Os três prazos absolutos devem ser estritamente crescentes:
-        // τ_aceite < τ_financ < τ_exec (premissa de instanciação do vetor P,
-        // Seção 1). Δt_insp é relativo a τ_ent (dinâmico) e não entra nesta
-        // ordenação.
-        if (_tauAceite >= _tauFinanc || _tauFinanc >= _tauExec) revert PrazosInvalidos();
+        // Prazos absolutos estritamente crescentes a partir da implantação:
+        // t0 < τ_aceite < τ_financ < τ_exec. Os intervalos relativos Δt_insp,
+        // Δt5 e Δt6 devem ser positivos.
+        if (block.timestamp >= _tauAceite || _tauAceite >= _tauFinanc || _tauFinanc >= _tauExec) {
+            revert PrazosInvalidos();
+        }
+        if (_deltaTInsp == 0 || _deltaT5 == 0 || _deltaT6 == 0) revert PrazosInvalidos();
 
         contratante = _contratante;
         prestador = _prestador;
@@ -175,6 +201,9 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
         cidSpec = _cidSpec;
         token = _token;
         arbitragem = _arbitragem;
+        arbitragemSubstituta = _arbitragemSubstituta;
+        deltaT5 = _deltaT5;
+        deltaT6 = _deltaT6;
 
         estado = EstadoContrato.CRIADO;
     }
@@ -245,12 +274,14 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
     // escopo/qualidade só se abrem após entrega confirmada. Atraso na
     // execução (FINANCIADO/EM_EXECUCAO além de τ_exec) já é tratado por Δt3
     // via acionarWatchdog(), não por abrirDisputa().
+    // τ_disp é gravado aqui (block.timestamp) — ver Seção 5.
     // ---------------------------------------------------------------------
     function abrirDisputa(string[] calldata cids)
         external
         apenasContratanteOuPrestador
         emEstado(EstadoContrato.ENTREGUE)
     {
+        tauDisp = block.timestamp;
         delete _cidsDisputa;
         for (uint256 i = 0; i < cids.length; i++) {
             _cidsDisputa.push(cids[i]);
@@ -261,10 +292,10 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
     }
 
     // ---------------------------------------------------------------------
-    // σ7 — acionarWatchdog() : despacho pelos 4 relógios (Seção 5)
+    // σ7 — acionarWatchdog() : despacho pelos 5 relógios (Seção 5)
     // Função pública única, sem ator restrito, decidindo pela guarda
-    // temporal do estado corrente via block.timestamp. Δt4 movimenta
-    // fundos → nonReentrant cobre a função inteira.
+    // temporal do estado corrente via block.timestamp. Δt4 e a divisão igual
+    // movimentam fundos → nonReentrant cobre a função inteira.
     // ---------------------------------------------------------------------
     function acionarWatchdog() external nonReentrant {
         EstadoContrato estadoAtual = estado;
@@ -288,8 +319,10 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
         }
 
         if (estadoAtual == EstadoContrato.FINANCIADO || estadoAtual == EstadoContrato.EM_EXECUCAO) {
-            // Δt3: t > τ_exec → EM_DISPUTA (ativos congelados p/ arbitragem)
+            // Δt3: t > τ_exec → EM_DISPUTA (ativos congelados p/ arbitragem);
+            // grava τ_disp, que abre a janela do árbitro principal.
             if (block.timestamp <= tauExec) revert PrazoNaoExpirado();
+            tauDisp = block.timestamp;
             estado = EstadoContrato.EM_DISPUTA;
             emit WatchdogAcionado(estadoAtual, EstadoContrato.EM_DISPUTA);
             return;
@@ -297,7 +330,8 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
 
         if (estadoAtual == EstadoContrato.ENTREGUE) {
             // Δt4: t > τ_ent + Δt_insp → CONCLUIDO (liberação automática a αp)
-            if (block.timestamp <= tauEnt + deltaTInsp) revert PrazoNaoExpirado();
+            // Comparação pelo tempo decorrido (τ_ent ≤ t), sem soma que possa estourar.
+            if (block.timestamp - tauEnt <= deltaTInsp) revert PrazoNaoExpirado();
             estado = EstadoContrato.CONCLUIDO;
             emit WatchdogAcionado(estadoAtual, EstadoContrato.CONCLUIDO);
             emit PagamentoAprovado(contratante, prestador, v);
@@ -305,30 +339,66 @@ contract MellowProtocol is ReentrancyGuard, IArbitration {
             return;
         }
 
-        // EM_DISPUTA, CONCLUIDO, CANCELADO: nenhum relógio ativo (Seção 5)
+        if (estadoAtual == EstadoContrato.EM_DISPUTA) {
+            // t > τ_disp + Δt5 + Δt6 → CONCLUIDO com divisão igual: nenhum
+            // dos dois árbitros decidiu na sua janela. αp recebe ⌊v/2⌋ e αc
+            // recebe o restante, de modo que a soma é exatamente v.
+            // Equivale a t > τ_disp + Δt5 + Δt6, escrito pelo tempo decorrido
+            // desde τ_disp (τ_disp ≤ t) para que nenhuma soma possa estourar.
+            uint256 decorrido = block.timestamp - tauDisp;
+            if (decorrido <= deltaT5 || decorrido - deltaT5 <= deltaT6) revert PrazoNaoExpirado();
+            emit WatchdogAcionado(estadoAtual, EstadoContrato.CONCLUIDO);
+            _liquidarDisputa(v / 2);
+            return;
+        }
+
+        // CONCLUIDO, CANCELADO: estados absorventes, sem relógio ativo (Seção 5)
         revert EstadoInvalido();
     }
 
     // ---------------------------------------------------------------------
-    // σ8 — executarDecisao(valor) : EM_DISPUTA → CONCLUIDO, ator = arbitragem
+    // σ8 — executarDecisao(valor) : EM_DISPUTA → CONCLUIDO, ator = αa ou αa2
+    // Janelas exclusivas, contadas a partir de τ_disp:
+    //   αa  decide se t ≤ τ_disp + Δt5;
+    //   αa2 decide se τ_disp + Δt5 < t ≤ τ_disp + Δt5 + Δt6.
     // Libera `valor` a αp e o restante do saldo custodiado (v - valor) a αc.
     // ---------------------------------------------------------------------
     function executarDecisao(uint256 valor)
         external
         override
         nonReentrant
-        apenasArbitragem
+        apenasArbitros
         emEstado(EstadoContrato.EM_DISPUTA)
     {
+        // Janelas avaliadas pelo tempo decorrido desde τ_disp (τ_disp ≤ t):
+        // nenhuma soma de prazos é calculada, e Δt5 ou Δt6 grandes apenas
+        // alongam as janelas, sem impedir a saída de EM_DISPUTA.
+        uint256 decorrido = block.timestamp - tauDisp;
+        if (msg.sender == arbitragem) {
+            if (decorrido > deltaT5) revert PrazoExpirado();
+        } else {
+            if (decorrido <= deltaT5) revert PrazoNaoExpirado();
+            if (decorrido - deltaT5 > deltaT6) revert PrazoExpirado();
+        }
         if (valor > v) revert ValorInvalido();
 
-        estado = EstadoContrato.CONCLUIDO;
-        emit DisputaResolvida(contratante, prestador, valor);
+        _liquidarDisputa(valor);
+    }
 
-        if (valor > 0) {
-            token.safeTransfer(prestador, valor);
+    // ---------------------------------------------------------------------
+    // Liquidação comum às duas saídas de EM_DISPUTA (σ8 e σ7): grava
+    // CONCLUIDO antes das transferências (checks-effects-interactions) e
+    // reparte exatamente v entre αp e αc. Chamada apenas por funções
+    // protegidas por nonReentrant.
+    // ---------------------------------------------------------------------
+    function _liquidarDisputa(uint256 valorAoPrestador) private {
+        estado = EstadoContrato.CONCLUIDO;
+        emit DisputaResolvida(contratante, prestador, valorAoPrestador);
+
+        if (valorAoPrestador > 0) {
+            token.safeTransfer(prestador, valorAoPrestador);
         }
-        uint256 restante = v - valor;
+        uint256 restante = v - valorAoPrestador;
         if (restante > 0) {
             token.safeTransfer(contratante, restante);
         }

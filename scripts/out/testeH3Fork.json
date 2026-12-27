@@ -1,0 +1,679 @@
+{
+  "data": "2026-12-19T18:52:31.326Z",
+  "fork": {
+    "bloco": 99300000,
+    "dataBloco": "2026-12-19T04:45:22.000Z"
+  },
+  "tokens": {
+    "usdc": {
+      "endereco": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "blacklister": "0xe99Cf1D0418302535936F96eA6625C71BF1695b6",
+      "pauser": "0xA2fB1d6BC5b7aEeC5E7eF7FCA16D60880C5C8Ae1",
+      "cenarios": {
+        "prestadorBloqueadoEmEntregue": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor bloqueia o prestador",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (Δt4)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ6 abrirDisputa (contratante)",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(v/2) (principal)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(0) (principal)",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000",
+            "saldoPrestador": "0"
+          }
+        ],
+        "prestadorBloqueadoSemDecisao": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ6 abrirDisputa (contratante)",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor bloqueia o prestador",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (um ano depois)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor desbloqueia o prestador",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "500000000",
+            "saldoPrestador": "500000000"
+          }
+        ],
+        "contratoBloqueado": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor bloqueia o contrato",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ6 abrirDisputa (contratante)",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(0) (principal)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(v) (principal)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "reverte: Blacklistable: account is blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor desbloqueia o contrato",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "500000000",
+            "saldoPrestador": "500000000"
+          }
+        ],
+        "tokenPausado": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor pausa o token",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "reverte: Pausable: paused",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor retoma o token",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "0",
+            "saldoPrestador": "1000000000"
+          }
+        ]
+      }
+    },
+    "brz": {
+      "endereco": "0x4ed141110f6eeeaba9a1df36d8c26f684d2475dc",
+      "blacklister": "0x9354c28e05d654f7df575d3529c28B039FED28f9",
+      "pauser": "0x9354c28e05d654f7df575d3529c28B039FED28f9",
+      "cenarios": {
+        "prestadorBloqueadoEmEntregue": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000000000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor bloqueia o prestador",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "reverte: blacklisted",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (Δt4)",
+            "resultado": "reverte: blacklisted",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ6 abrirDisputa (contratante)",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(v/2) (principal)",
+            "resultado": "reverte: blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(0) (principal)",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000000000000000",
+            "saldoPrestador": "0"
+          }
+        ],
+        "prestadorBloqueadoSemDecisao": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000000000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ6 abrirDisputa (contratante)",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor bloqueia o prestador",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "reverte: blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (um ano depois)",
+            "resultado": "reverte: blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor desbloqueia o prestador",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "500000000000000000000",
+            "saldoPrestador": "500000000000000000000"
+          }
+        ],
+        "contratoBloqueado": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000000000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor bloqueia o contrato",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "reverte: blacklisted",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ6 abrirDisputa (contratante)",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(0) (principal)",
+            "resultado": "reverte: blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ8 executarDecisao(v) (principal)",
+            "resultado": "reverte: blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "reverte: blacklisted",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor desbloqueia o contrato",
+            "resultado": "aceita",
+            "estado": "EM_DISPUTA",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ7 acionarWatchdog (divisão igual)",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "500000000000000000000",
+            "saldoPrestador": "500000000000000000000"
+          }
+        ],
+        "tokenPausado": [
+          {
+            "etapa": "σ1 aceitar",
+            "resultado": "aceita",
+            "estado": "ACEITO",
+            "saldoContrato": "0",
+            "saldoContratante": "1000000000000000000000",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ2 financiar",
+            "resultado": "aceita",
+            "estado": "FINANCIADO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ3 iniciarExecucao",
+            "resultado": "aceita",
+            "estado": "EM_EXECUCAO",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ4 confirmarEntrega",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor pausa o token",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "reverte: ERC20Pausable: token transfer while paused",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "emissor retoma o token",
+            "resultado": "aceita",
+            "estado": "ENTREGUE",
+            "saldoContrato": "1000000000000000000000",
+            "saldoContratante": "0",
+            "saldoPrestador": "0"
+          },
+          {
+            "etapa": "σ5 aprovarPagamento",
+            "resultado": "aceita",
+            "estado": "CONCLUIDO",
+            "saldoContrato": "0",
+            "saldoContratante": "0",
+            "saldoPrestador": "1000000000000000000000"
+          }
+        ]
+      }
+    }
+  }
+}

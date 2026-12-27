@@ -1,18 +1,19 @@
 import { expect } from "chai";
 import { ethers } from "hardhat";
 import { time } from "@nomicfoundation/hardhat-network-helpers";
+import { parametrosPadrao, implantar } from "./fixtures";
 
 /// Deploy de um contrato "exploiter" que tenta reentrar via fallback/receive
-/// durante uma função de liberação de fundos (σ5, σ7 em ENTREGUE, e σ8),
-/// confirmando que `nonReentrant` bloqueia a chamada recursiva
-/// (Fase A, item 4 do roteiro).
+/// durante uma função de liberação de fundos (σ5, σ7 em ENTREGUE, σ7 em
+/// EM_DISPUTA e σ8), confirmando que `nonReentrant` bloqueia a chamada
+/// recursiva (Fase A, item 4 do roteiro).
 ///
 /// Como `SafeERC20.safeTransfer` não aciona callback no destinatário para um
 /// ERC-20 padrão, o cenário usa MaliciousERC20 — um token cujo `transfer`
 /// aciona o fallback/receive de um endereço "gatilho" configurável — para
 /// simular um destinatário malicioso tentando reentrar durante o saque. O
 /// exploiter é posicionado como αp (prestador), pois é ele quem recebe os
-/// fundos liberados nas três funções de saída.
+/// fundos liberados nas quatro saídas.
 describe("MellowProtocol — proteção contra reentrância", function () {
   const decimals = 6;
   const cids = ["bafybeih_entrega_cid"];
@@ -30,26 +31,14 @@ describe("MellowProtocol — proteção contra reentrância", function () {
     await exploiter.waitForDeployment();
     const exploiterAddr = await exploiter.getAddress();
 
-    const agora = await time.latest();
-    const tauAceite = agora + 3 * 24 * 60 * 60;
-    const tauFinanc = agora + 6 * 24 * 60 * 60;
-    const tauExec = agora + 20 * 24 * 60 * 60;
-    const deltaTInsp = 5 * 24 * 60 * 60;
-
-    const MellowProtocol = await ethers.getContractFactory("MellowProtocol");
-    const mellow = await MellowProtocol.deploy(
-      contratanteEOA.address,
-      exploiterAddr, // αp = exploiter
-      valorServico,
-      tauAceite,
-      tauFinanc,
-      tauExec,
-      deltaTInsp,
-      "cid-spec-reentrancy",
-      await token.getAddress(),
-      arbitragem.address
-    );
-    await mellow.waitForDeployment();
+    const p = await parametrosPadrao(await token.getAddress(), {
+      contratante: contratanteEOA.address,
+      prestador: exploiterAddr, // αp = exploiter
+      v: valorServico,
+      cidSpec: "cid-spec-reentrancy",
+    });
+    const deltaTInsp = Number(p.deltaTInsp);
+    const mellow = await implantar(p);
     const mellowAddr = await mellow.getAddress();
 
     // O token malicioso aciona o fallback/receive do exploiter sempre que
@@ -112,32 +101,44 @@ describe("MellowProtocol — proteção contra reentrância", function () {
     expect(await mellow.estado()).to.equal(6n); // CONCLUIDO
   });
 
+  it("acionarWatchdog() em EM_DISPUTA (σ7, divisão igual): reentrada é bloqueada por nonReentrant", async function () {
+    const { mellow, mellowAddr, token, exploiter, contratanteEOA, outro, valorServico } =
+      await chegarAteEntregueComExploiter();
+
+    await mellow.connect(contratanteEOA).abrirDisputa(["cid-disputa"]);
+    await exploiter.configurarAtaque(mellowAddr, mellow.interface.encodeFunctionData("acionarWatchdog"));
+
+    const fim = (await mellow.tauDisp()) + (await mellow.deltaT5()) + (await mellow.deltaT6());
+    await time.increaseTo(fim + 1n);
+
+    await expect(mellow.connect(outro).acionarWatchdog()).to.not.be.reverted;
+
+    expect(await exploiter.tentouReentrar()).to.equal(true);
+    expect(await exploiter.reentradaBemSucedida()).to.equal(false);
+    expect(await mellow.estado()).to.equal(6n); // CONCLUIDO
+    expect(await token.balanceOf(mellowAddr)).to.equal(0n);
+    expect(await token.balanceOf(await exploiter.getAddress())).to.equal(valorServico / 2n);
+  });
+
   it("financiar() (σ2): reentrada em acionarWatchdog durante o depósito é bloqueada", async function () {
     // Cenário: o contratante é um contrato e o token aciona um gancho no
     // remetente durante transferFrom (à semelhança do ERC-777). Após τ_financ,
     // o gancho tenta executar σ7 no meio de σ2, o que levaria o contrato a
     // CANCELADO de forma transitória e emitiria ContratoCancelado.
-    const [, prestador, arbitragem] = await ethers.getSigners();
+    const [, prestador] = await ethers.getSigners();
     const valorServico = ethers.parseUnits("1000", decimals);
 
     const token = await (await ethers.getContractFactory("MaliciousERC20")).deploy("Malicious USD", "mxUSD", decimals);
     const exploiter = await (await ethers.getContractFactory("ReentrancyExploiter")).deploy();
     const exploiterAddr = await exploiter.getAddress();
 
-    const agora = await time.latest();
-    const tauFinanc = agora + 6 * 24 * 60 * 60;
-    const mellow = await (await ethers.getContractFactory("MellowProtocol")).deploy(
-      exploiterAddr, // αc = exploiter
-      prestador.address,
-      valorServico,
-      agora + 3 * 24 * 60 * 60,
-      tauFinanc,
-      agora + 20 * 24 * 60 * 60,
-      5 * 24 * 60 * 60,
-      "cid-spec-reentrancy-financiar",
-      await token.getAddress(),
-      arbitragem.address
-    );
+    const p = await parametrosPadrao(await token.getAddress(), {
+      contratante: exploiterAddr, // αc = exploiter
+      v: valorServico,
+      cidSpec: "cid-spec-reentrancy-financiar",
+    });
+    const tauFinanc = Number(p.tauFinanc);
+    const mellow = await implantar(p);
     const mellowAddr = await mellow.getAddress();
 
     await mellow.connect(prestador).aceitar();
@@ -170,27 +171,20 @@ describe("MellowProtocol — proteção contra reentrância", function () {
     // remetente durante transferFrom (à semelhança do ERC-777). Após τ_financ,
     // o gancho tenta executar σ7 no meio de σ2, o que levaria o contrato a
     // CANCELADO de forma transitória e emitiria ContratoCancelado.
-    const [, prestador, arbitragem] = await ethers.getSigners();
+    const [, prestador] = await ethers.getSigners();
     const valorServico = ethers.parseUnits("1000", decimals);
 
     const token = await (await ethers.getContractFactory("MaliciousERC20")).deploy("Malicious USD", "mxUSD", decimals);
     const exploiter = await (await ethers.getContractFactory("ReentrancyExploiter")).deploy();
     const exploiterAddr = await exploiter.getAddress();
 
-    const agora = await time.latest();
-    const tauFinanc = agora + 6 * 24 * 60 * 60;
-    const mellow = await (await ethers.getContractFactory("MellowProtocol")).deploy(
-      exploiterAddr, // αc = exploiter
-      prestador.address,
-      valorServico,
-      agora + 3 * 24 * 60 * 60,
-      tauFinanc,
-      agora + 20 * 24 * 60 * 60,
-      5 * 24 * 60 * 60,
-      "cid-spec-reentrancy-financiar-2",
-      await token.getAddress(),
-      arbitragem.address
-    );
+    const p = await parametrosPadrao(await token.getAddress(), {
+      contratante: exploiterAddr, // αc = exploiter
+      v: valorServico,
+      cidSpec: "cid-spec-reentrancy-financiar-2",
+    });
+    const tauFinanc = Number(p.tauFinanc);
+    const mellow = await implantar(p);
     const mellowAddr = await mellow.getAddress();
 
     await mellow.connect(prestador).aceitar();

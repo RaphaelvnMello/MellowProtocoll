@@ -1,0 +1,802 @@
+{
+  "data": "2026-12-19T19:55:00.007Z",
+  "fork": {
+    "bloco": 99300000,
+    "dataBloco": "2026-12-19T04:45:22.000Z"
+  },
+  "tokens": {
+    "mock": {
+      "endereco": "MockERC20 (implantado a cada acordo)",
+      "simbolo": "mUSD",
+      "decimais": 6,
+      "implantacao": "1793851",
+      "approve": "46785",
+      "ciclos": {
+        "nominal": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ5 aprovarPagamento",
+              "gas": "71050"
+            }
+          ],
+          "total": "334275"
+        },
+        "delta4": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt4)",
+              "gas": "77970"
+            }
+          ],
+          "total": "341195"
+        },
+        "disputaParcial": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ8 executarDecisao(v/4)",
+              "gas": "105635"
+            }
+          ],
+          "total": "476696"
+        },
+        "disputaDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "106772"
+            }
+          ],
+          "total": "477833"
+        },
+        "inexecucao": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ8 executarDecisao(0)",
+              "gas": "77064"
+            }
+          ],
+          "total": "291226"
+        },
+        "inexecucaoDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "106772"
+            }
+          ],
+          "total": "320934"
+        },
+        "disputaDivisaoIgualCIDv1": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "76469"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega (CIDv1)",
+              "gas": "155218"
+            },
+            {
+              "etapa": "σ6 abrirDisputa (CIDv1)",
+              "gas": "154889"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "106772"
+            }
+          ],
+          "total": "571868"
+        }
+      },
+      "piorCiclo": "disputaDivisaoIgualCIDv1",
+      "implantacaoMaisApproveMaisPiorCiclo": "2412504"
+    },
+    "usdc": {
+      "endereco": "0x3c499c542cEF5E3811e1192ce70d8cC03d5c3359",
+      "simbolo": "USDC",
+      "decimais": 6,
+      "implantacao": "1793863",
+      "approve": "66357",
+      "ciclos": {
+        "nominal": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ5 aprovarPagamento",
+              "gas": "92038"
+            }
+          ],
+          "total": "378101"
+        },
+        "delta4": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt4)",
+              "gas": "98958"
+            }
+          ],
+          "total": "385021"
+        },
+        "disputaParcial": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ8 executarDecisao(v/4)",
+              "gas": "129031"
+            }
+          ],
+          "total": "522930"
+        },
+        "disputaDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "130168"
+            }
+          ],
+          "total": "524067"
+        },
+        "inexecucao": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ8 executarDecisao(0)",
+              "gas": "98052"
+            }
+          ],
+          "total": "335052"
+        },
+        "inexecucaoDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "130168"
+            }
+          ],
+          "total": "367168"
+        },
+        "disputaDivisaoIgualCIDv1": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "99307"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega (CIDv1)",
+              "gas": "155218"
+            },
+            {
+              "etapa": "σ6 abrirDisputa (CIDv1)",
+              "gas": "154889"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "130168"
+            }
+          ],
+          "total": "618102"
+        }
+      },
+      "piorCiclo": "disputaDivisaoIgualCIDv1",
+      "implantacaoMaisApproveMaisPiorCiclo": "2478322"
+    },
+    "brz": {
+      "endereco": "0x4ed141110f6eeeaba9a1df36d8c26f684d2475dc",
+      "simbolo": "BRZ",
+      "decimais": 18,
+      "implantacao": "1793911",
+      "approve": "77729",
+      "ciclos": {
+        "nominal": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ5 aprovarPagamento",
+              "gas": "102005"
+            }
+          ],
+          "total": "399942"
+        },
+        "delta4": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt4)",
+              "gas": "108925"
+            }
+          ],
+          "total": "406862"
+        },
+        "disputaParcial": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ8 executarDecisao(v/4)",
+              "gas": "143641"
+            }
+          ],
+          "total": "549414"
+        },
+        "disputaDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "144742"
+            }
+          ],
+          "total": "550515"
+        },
+        "inexecucao": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ8 executarDecisao(0)",
+              "gas": "108019"
+            }
+          ],
+          "total": "356893"
+        },
+        "inexecucaoDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "144742"
+            }
+          ],
+          "total": "393616"
+        },
+        "disputaDivisaoIgualCIDv1": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "111181"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega (CIDv1)",
+              "gas": "155218"
+            },
+            {
+              "etapa": "σ6 abrirDisputa (CIDv1)",
+              "gas": "154889"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "144742"
+            }
+          ],
+          "total": "644550"
+        }
+      },
+      "piorCiclo": "disputaDivisaoIgualCIDv1",
+      "implantacaoMaisApproveMaisPiorCiclo": "2516190"
+    },
+    "brl1": {
+      "endereco": "0x5C067C80C00eCd2345b05E83A3e758eF799C40B5",
+      "simbolo": "BRL1",
+      "decimais": 18,
+      "implantacao": "1793899",
+      "approve": "61076",
+      "ciclos": {
+        "nominal": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ5 aprovarPagamento",
+              "gas": "116496"
+            }
+          ],
+          "total": "428399"
+        },
+        "delta4": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt4)",
+              "gas": "123416"
+            }
+          ],
+          "total": "435319"
+        },
+        "disputaParcial": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ8 executarDecisao(v/4)",
+              "gas": "162263"
+            }
+          ],
+          "total": "582002"
+        },
+        "disputaDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega",
+              "gas": "108236"
+            },
+            {
+              "etapa": "σ6 abrirDisputa",
+              "gas": "107836"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "163364"
+            }
+          ],
+          "total": "583103"
+        },
+        "inexecucao": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ8 executarDecisao(0)",
+              "gas": "122510"
+            }
+          ],
+          "total": "385350"
+        },
+        "inexecucaoDivisaoIgual": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (Δt3)",
+              "gas": "59173"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "163364"
+            }
+          ],
+          "total": "426204"
+        },
+        "disputaDivisaoIgualCIDv1": {
+          "passos": [
+            {
+              "etapa": "σ1 aceitar",
+              "gas": "48172"
+            },
+            {
+              "etapa": "σ2 financiar",
+              "gas": "125147"
+            },
+            {
+              "etapa": "σ3 iniciarExecucao",
+              "gas": "30348"
+            },
+            {
+              "etapa": "σ4 confirmarEntrega (CIDv1)",
+              "gas": "155218"
+            },
+            {
+              "etapa": "σ6 abrirDisputa (CIDv1)",
+              "gas": "154889"
+            },
+            {
+              "etapa": "σ7 acionarWatchdog (divisão igual)",
+              "gas": "163364"
+            }
+          ],
+          "total": "677138"
+        }
+      },
+      "piorCiclo": "disputaDivisaoIgualCIDv1",
+      "implantacaoMaisApproveMaisPiorCiclo": "2532113"
+    }
+  },
+  "regrasDeGas": "chicago"
+}

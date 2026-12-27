@@ -1,11 +1,82 @@
 import { ethers } from "hardhat";
 import { time } from "@nomicfoundation/hardhat-network-helpers";
 
+export const DIA = 24 * 60 * 60;
+export const CID_SPEC = "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi";
+
+/// Vetor P completo, na ordem dos argumentos do construtor.
+export type ParametrosP = {
+  contratante: string;
+  prestador: string;
+  v: bigint;
+  tauAceite: bigint | number;
+  tauFinanc: bigint | number;
+  tauExec: bigint | number;
+  deltaTInsp: bigint | number;
+  cidSpec: string;
+  token: string;
+  arbitragem: string;
+  arbitragemSubstituta: string;
+  deltaT5: bigint | number;
+  deltaT6: bigint | number;
+};
+
+/// P padrão das suítes: prazos relativos ao último bloco (τ_aceite = +3 dias,
+/// τ_financ = +6, τ_exec = +20, Δt_insp = 5 dias) e janelas de arbitragem
+/// Δt5 = 7 dias e Δt6 = 4 dias. Os dois prazos dos árbitros têm valores
+/// diferentes para que uma troca entre eles seja detectada nas fronteiras.
+/// Signers: [0] αc, [1] αp, [2] αa, [3] terceiro, [4] αa2.
+export async function parametrosPadrao(token: string, sobrescrever: Partial<ParametrosP> = {}): Promise<ParametrosP> {
+  const [contratante, prestador, arbitragem, , arbitragemSubstituta] = await ethers.getSigners();
+  const agora = await time.latest();
+  return {
+    contratante: contratante.address,
+    prestador: prestador.address,
+    v: ethers.parseUnits("1000", 6),
+    tauAceite: agora + 3 * DIA,
+    tauFinanc: agora + 6 * DIA,
+    tauExec: agora + 20 * DIA,
+    deltaTInsp: 5 * DIA,
+    cidSpec: CID_SPEC,
+    token,
+    arbitragem: arbitragem.address,
+    arbitragemSubstituta: arbitragemSubstituta.address,
+    deltaT5: 7 * DIA,
+    deltaT6: 4 * DIA,
+    ...sobrescrever,
+  };
+}
+
+export function argumentosConstrutor(p: ParametrosP) {
+  return [
+    p.contratante,
+    p.prestador,
+    p.v,
+    p.tauAceite,
+    p.tauFinanc,
+    p.tauExec,
+    p.deltaTInsp,
+    p.cidSpec,
+    p.token,
+    p.arbitragem,
+    p.arbitragemSubstituta,
+    p.deltaT5,
+    p.deltaT6,
+  ];
+}
+
+/// Implanta o MellowProtocol com o vetor P informado.
+export async function implantar(p: ParametrosP) {
+  const mellow = await ethers.deployContract("MellowProtocol", argumentosConstrutor(p));
+  await mellow.waitForDeployment();
+  return mellow;
+}
+
 /// Fixture padrão de deploy, reutilizada por todas as suítes de teste
 /// (nominal, accessControl, watchdog, reentrancy). Segue o roteiro: token
 /// mock ERC-20 + approve prévio do contratante, parâmetros P completos.
 export async function deployMellowProtocolFixture() {
-  const [contratante, prestador, arbitragem, outro] = await ethers.getSigners();
+  const [contratante, prestador, arbitragem, outro, arbitragemSubstituta] = await ethers.getSigners();
 
   const decimals = 6;
   const valorServico = ethers.parseUnits("1000", decimals); // v
@@ -17,27 +88,8 @@ export async function deployMellowProtocolFixture() {
   await token.mint(contratante.address, valorServico);
   await token.mint(outro.address, valorServico);
 
-  const agora = await time.latest();
-  const tauAceite = agora + 3 * 24 * 60 * 60; // +3 dias
-  const tauFinanc = agora + 6 * 24 * 60 * 60; // +6 dias
-  const tauExec = agora + 20 * 24 * 60 * 60; // +20 dias
-  const deltaTInsp = 5 * 24 * 60 * 60; // 5 dias, intervalo relativo
-  const cidSpec = "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi";
-
-  const MellowProtocol = await ethers.getContractFactory("MellowProtocol");
-  const mellow = await MellowProtocol.deploy(
-    contratante.address,
-    prestador.address,
-    valorServico,
-    tauAceite,
-    tauFinanc,
-    tauExec,
-    deltaTInsp,
-    cidSpec,
-    await token.getAddress(),
-    arbitragem.address
-  );
-  await mellow.waitForDeployment();
+  const p = await parametrosPadrao(await token.getAddress(), { v: valorServico });
+  const mellow = await implantar(p);
 
   await token.connect(contratante).approve(await mellow.getAddress(), valorServico);
 
@@ -47,13 +99,16 @@ export async function deployMellowProtocolFixture() {
     contratante,
     prestador,
     arbitragem,
+    arbitragemSubstituta,
     outro,
     valorServico,
-    tauAceite,
-    tauFinanc,
-    tauExec,
-    deltaTInsp,
-    cidSpec,
+    tauAceite: Number(p.tauAceite),
+    tauFinanc: Number(p.tauFinanc),
+    tauExec: Number(p.tauExec),
+    deltaTInsp: Number(p.deltaTInsp),
+    deltaT5: Number(p.deltaT5),
+    deltaT6: Number(p.deltaT6),
+    cidSpec: p.cidSpec,
     decimals,
   };
 }

@@ -17,7 +17,9 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
     return factory;
   }
 
-  async function criarArgsPadrao(tokenAddr: string, contratante: string, prestador: string, arbitragem: string) {
+  async function criarArgsPadrao(
+    tokenAddr: string, contratante: string, prestador: string, arbitragem: string, arbitragemSubstituta: string
+  ) {
     const decimals = 6;
     const v = ethers.parseUnits("1000", decimals);
     const agora = await time.latest();
@@ -32,17 +34,22 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
       cidSpec: "bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi",
       token: tokenAddr,
       arbitragem,
+      arbitragemSubstituta,
+      deltaT5: 7 * 24 * 60 * 60,
+      deltaT6: 4 * 24 * 60 * 60,
     };
   }
 
   it("clone funcional: executa o ciclo nominal completo com P próprio e preserva S1/S2", async function () {
-    const [contratante, prestador, arbitragem] = await ethers.getSigners();
+    const [contratante, prestador, arbitragem, , substituta] = await ethers.getSigners();
     const MockERC20 = await ethers.getContractFactory("MockERC20");
     const token = await MockERC20.deploy("Mock USD", "mUSD", 6);
     await token.waitForDeployment();
 
     const factory = await deployFactory();
-    const args = await criarArgsPadrao(await token.getAddress(), contratante.address, prestador.address, arbitragem.address);
+    const args = await criarArgsPadrao(
+      await token.getAddress(), contratante.address, prestador.address, arbitragem.address, substituta.address
+    );
     await token.mint(contratante.address, args.v);
 
     const tx = await factory.criarInstancia(
@@ -55,7 +62,10 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
       args.deltaTInsp,
       args.cidSpec,
       args.token,
-      args.arbitragem
+      args.arbitragem,
+      args.arbitragemSubstituta,
+      args.deltaT5,
+      args.deltaT6
     );
     const receipt = await tx.wait();
     const evento = receipt!.logs
@@ -94,25 +104,25 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
   });
 
   it("dois clones da mesma implementação têm P INDEPENDENTES (resolve a tensão immutable-vs-clone)", async function () {
-    const [c1, p1, arb, c2, p2] = await ethers.getSigners();
+    const [c1, p1, arb, c2, p2, sub] = await ethers.getSigners();
     const MockERC20 = await ethers.getContractFactory("MockERC20");
     const token = await MockERC20.deploy("Mock USD", "mUSD", 6);
     await token.waitForDeployment();
     const factory = await deployFactory();
 
-    const argsA = await criarArgsPadrao(await token.getAddress(), c1.address, p1.address, arb.address);
+    const argsA = await criarArgsPadrao(await token.getAddress(), c1.address, p1.address, arb.address, sub.address);
     const argsB = { ...argsA, contratante: c2.address, prestador: p2.address, v: ethers.parseUnits("500", 6) };
 
     const txA = await factory.criarInstancia(
       argsA.contratante, argsA.prestador, argsA.v, argsA.tauAceite, argsA.tauFinanc, argsA.tauExec,
-      argsA.deltaTInsp, argsA.cidSpec, argsA.token, argsA.arbitragem
+      argsA.deltaTInsp, argsA.cidSpec, argsA.token, argsA.arbitragem, argsA.arbitragemSubstituta, argsA.deltaT5, argsA.deltaT6
     );
     const rA = await txA.wait();
     const instA = rA!.logs.map((l) => { try { return factory.interface.parseLog(l); } catch { return null; } }).find((e) => e?.name === "InstanciaCriada")!.args[0];
 
     const txB = await factory.criarInstancia(
       argsB.contratante, argsB.prestador, argsB.v, argsB.tauAceite, argsB.tauFinanc, argsB.tauExec,
-      argsB.deltaTInsp, argsB.cidSpec, argsB.token, argsB.arbitragem
+      argsB.deltaTInsp, argsB.cidSpec, argsB.token, argsB.arbitragem, argsB.arbitragemSubstituta, argsB.deltaT5, argsB.deltaT6
     );
     const rB = await txB.wait();
     const instB = rB!.logs.map((l) => { try { return factory.interface.parseLog(l); } catch { return null; } }).find((e) => e?.name === "InstanciaCriada")!.args[0];
@@ -131,7 +141,7 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
   });
 
   it("mede o custo de deploy: factory, clone naive (referência) e clone funcional (cloneWithImmutableArgs)", async function () {
-    const [contratante, prestador, arbitragem] = await ethers.getSigners();
+    const [contratante, prestador, arbitragem, , substituta] = await ethers.getSigners();
     const MockERC20 = await ethers.getContractFactory("MockERC20");
     const token = await MockERC20.deploy("Mock USD", "mUSD", 6);
     await token.waitForDeployment();
@@ -141,14 +151,16 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
     await factoryDeployTx.waitForDeployment();
     const factoryDeployReceipt = await factoryDeployTx.deploymentTransaction()!.wait();
 
-    const args = await criarArgsPadrao(await token.getAddress(), contratante.address, prestador.address, arbitragem.address);
+    const args = await criarArgsPadrao(
+      await token.getAddress(), contratante.address, prestador.address, arbitragem.address, substituta.address
+    );
 
     const txNaive = await factoryDeployTx.criarInstanciaNaiveSemArgumentos();
     const rNaive = await txNaive.wait();
 
     const txReal = await factoryDeployTx.criarInstancia(
       args.contratante, args.prestador, args.v, args.tauAceite, args.tauFinanc, args.tauExec,
-      args.deltaTInsp, args.cidSpec, args.token, args.arbitragem
+      args.deltaTInsp, args.cidSpec, args.token, args.arbitragem, args.arbitragemSubstituta, args.deltaT5, args.deltaT6
     );
     const rReal = await txReal.wait();
 
@@ -158,7 +170,7 @@ describe("MellowProtocolClonable — correção funcional e custo de deploy (EIP
     console.log("Clones.cloneWithImmutableArgs (funcional, com P completo):", rReal!.gasUsed.toString());
 
     // Ambos devem ser drasticamente mais baratos que o deploy completo do
-    // MellowProtocol.sol original (~1 607 696 gás, medido em scripts/medirGasReal.ts).
+    // MellowProtocol.sol (1 784 611 gás, medido em scripts/medirGasReal.ts).
     expect(rNaive!.gasUsed).to.be.lessThan(200000n);
     expect(rReal!.gasUsed).to.be.lessThan(300000n);
   });

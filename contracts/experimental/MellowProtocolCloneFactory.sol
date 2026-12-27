@@ -22,6 +22,7 @@ import {MellowProtocolClonable} from "./MellowProtocolClonable.sol";
 ///            de criar o clone.
 contract MellowProtocolCloneFactory {
     error EnderecoInvalido();
+    error ArbitroInvalido();
     error ValorInvalido();
     error PrazosInvalidos();
 
@@ -53,13 +54,28 @@ contract MellowProtocolCloneFactory {
         uint256 deltaTInsp,
         string calldata cidSpec,
         address token,
-        address arbitragem
+        address arbitragem,
+        address arbitragemSubstituta,
+        uint256 deltaT5,
+        uint256 deltaT6
     ) external returns (address instancia) {
-        if (contratante == address(0) || prestador == address(0) || arbitragem == address(0) || token == address(0)) {
-            revert EnderecoInvalido();
-        }
+        if (
+            contratante == address(0) ||
+            prestador == address(0) ||
+            arbitragem == address(0) ||
+            arbitragemSubstituta == address(0) ||
+            token == address(0)
+        ) revert EnderecoInvalido();
+        if (contratante == prestador) revert EnderecoInvalido();
+        if (arbitragem == contratante || arbitragem == prestador) revert ArbitroInvalido();
+        if (
+            arbitragemSubstituta == contratante ||
+            arbitragemSubstituta == prestador ||
+            arbitragemSubstituta == arbitragem
+        ) revert ArbitroInvalido();
         if (v == 0) revert ValorInvalido();
-        if (tauAceite >= tauFinanc || tauFinanc >= tauExec) revert PrazosInvalidos();
+        if (block.timestamp >= tauAceite || tauAceite >= tauFinanc || tauFinanc >= tauExec) revert PrazosInvalidos();
+        if (deltaTInsp == 0 || deltaT5 == 0 || deltaT6 == 0) revert PrazosInvalidos();
 
         bytes memory args = abi.encode(
             contratante,
@@ -71,7 +87,10 @@ contract MellowProtocolCloneFactory {
             deltaTInsp,
             cidSpec,
             token,
-            arbitragem
+            arbitragem,
+            arbitragemSubstituta,
+            deltaT5,
+            deltaT6
         );
         instancia = Clones.cloneWithImmutableArgs(implementacao, args);
         emit InstanciaCriada(instancia, true);
